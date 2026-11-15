@@ -2,6 +2,12 @@
 
 Карта шести маршрутов на неделю из Питера на своей машине в новогодние. Открывать `index.html` через сервер: конфигурация `karelia-winter` в `.claude/launch.json`, порт 8853, или `python3 serve.py`.
 
+## Хостинг
+
+Публичная ссылка: https://karelia-winter.onrender.com
+
+Статический сайт `karelia-winter` на Render в воркспейсе Tech's workspace, собирается из публичного репозитория [slavocado/karelia-winter](https://github.com/slavocado/karelia-winter), ветка `main`. Автодеплой включён: любой push в `main` выкатывается сам за минуту. Push по HTTPS: SSH-ключа под GitHub нет, а с VPN без `http.postBuffer` большой push обрывается
+
 ## Что где
 
 | Файл | Что внутри |
