@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карелия зимой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --bg:#f3f5f8; --panel:#ffffff; --ink:#14181d; --muted:#5b6672; --faint:#8a95a1;
+  --line:#e2e6eb; --chip:#eef1f5; --hover:#f5f7fa; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
+  --casing:#ffffff; --warn-bg:#fff6e6; --warn-ink:#8a5300; --ok-bg:#e9f7ef; --ok-ink:#1e6b3a; --ice-bg:#e8f3fc; --ice-ink:#1b5e93;
+  --accent:#1c7ed6;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1014; --panel:#14181e; --ink:#e7ebf0; --muted:#9aa5b1; --faint:#6c7783;
+    --line:#252b34; --chip:#1d232b; --hover:#1a1f26; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+    --casing:#0d1014; --warn-bg:#2b2112; --warn-ink:#f2c375; --ok-bg:#132619; --ok-ink:#8fd6a6; --ice-bg:#112130; --ice-ink:#8cc4f0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1014; --panel:#14181e; --ink:#e7ebf0; --muted:#9aa5b1; --faint:#6c7783;
+  --line:#252b34; --chip:#1d232b; --hover:#1a1f26; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);
+  --casing:#0d1014; --warn-bg:#2b2112; --warn-ink:#f2c375; --ok-bg:#132619; --ok-ink:#8fd6a6; --ice-bg:#112130; --ice-ink:#8cc4f0;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:100vh;height:100dvh}
+header.top{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:1000}
+.brand{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.brand b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.brand span{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.tabs{display:flex;gap:4px;margin-left:auto;background:var(--chip);padding:3px;border-radius:10px}
+nav.tabs button{border:0;background:transparent;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--muted);font-weight:500}
+nav.tabs button.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.theme{border:1px solid var(--line);background:var(--panel);border-radius:9px;width:34px;height:34px;cursor:pointer;display:grid;place-items:center;flex:none}
+.theme svg{width:17px;height:17px}
+main{display:grid;grid-template-columns:440px minmax(0,1fr);min-height:0;min-width:0}
+#panel{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden;min-height:0;min-width:0}
+#map{min-height:0;background:var(--bg)}
+.sec{padding:16px}
+.lead{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 18px;cursor:pointer;background:var(--panel);transition:background .15s,border-color .15s,transform .15s}
+.card:hover{background:var(--hover)}
+.card::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 4px 4px 0;background:var(--c)}
+.card h3{margin:0 0 2px;font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+.card p{margin:0 0 8px;color:var(--muted);font-size:13.2px;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{background:var(--chip);border-radius:7px;padding:2px 8px;font-size:12px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.lvl{display:inline-flex;gap:2px;vertical-align:-1px;margin-right:4px}
+.lvl i{width:6px;height:10px;border-radius:2px;background:var(--line)}
+.lvl i.f{background:var(--c,#888)}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;color:var(--muted);padding:0;font-size:13px;margin-bottom:10px}
+.rhead h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.rhead .tag{color:var(--muted);margin:0 0 14px;font-size:14px}
+.rhead .bar{height:4px;border-radius:2px;background:var(--c);width:56px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--chip);border-radius:11px;padding:8px 10px}
+.stat b{display:block;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.stat span{font-size:11.5px;color:var(--muted);line-height:1.25;display:block}
+.box{border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px;line-height:1.45}
+.box h4{margin:0 0 3px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:650}
+.box.fit{background:var(--chip)}
+.box.car{background:var(--ice-bg);color:var(--ice-ink)}
+.box.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.box ul{margin:0;padding-left:18px}
+.days{margin-top:14px}
+.day{border-top:1px solid var(--line);padding:12px 0 6px}
+.dh{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.dnum{flex:none;width:26px;height:26px;border-radius:50%;background:var(--dc);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center;margin-top:1px}
+.dt{flex:1;min-width:0}
+.dt b{font-size:15px;font-weight:650;display:block;line-height:1.3}
+.dt small{color:var(--muted);font-size:12.5px}
+.dnote{margin:4px 0 8px 36px;font-size:13.3px;color:var(--muted)}
+.stops{margin:0 0 4px 36px;display:flex;flex-direction:column;gap:2px}
+.stop{display:flex;gap:10px;align-items:center;padding:5px 6px;border-radius:10px;cursor:pointer}
+.stop:hover{background:var(--hover)}
+.thumb{width:54px;height:40px;border-radius:7px;object-fit:cover;flex:none;background:var(--chip)}
+.thumb.ph{display:grid;place-items:center;color:var(--faint)}
+.thumb.ph svg{width:18px;height:18px}
+.sn{flex:1;min-width:0}
+.sn b{font-weight:550;font-size:13.8px;display:block;line-height:1.25}
+.sn small{font-size:12px;color:var(--muted);display:block;line-height:1.3}
+.k{display:inline-block;font-size:10.5px;font-weight:600;border-radius:5px;padding:0 5px;margin-right:4px;vertical-align:1px}
+.k.hike{background:var(--ok-bg);color:var(--ok-ink)}
+.k.sled{background:var(--ice-bg);color:var(--ice-ink)}
+.k.night{background:var(--chip);color:var(--ink)}
+.k.track{background:var(--warn-bg);color:var(--warn-ink)}
+.k.sight,.k.town{background:var(--chip);color:var(--muted)}
+.night{margin:6px 0 4px 36px;display:flex;gap:8px;align-items:flex-start;font-size:13px;background:var(--chip);border-radius:10px;padding:8px 10px}
+.night svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--muted)}
+.srcs{font-size:12.5px;color:var(--muted);margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+.srcs a{display:block;margin:3px 0;text-decoration:none}
+.srcs a:hover{text-decoration:underline}
+/* legend */
+.legend{background:var(--panel);color:var(--ink);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px;font:12.5px/1.35 Onest,system-ui,sans-serif;min-width:200px}
+.legend .lgt{display:block;width:100%;text-align:left;border:0;background:none;padding:0 0 6px;font-weight:650;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.legend .lgt::after{content:"  \25BE";color:var(--muted)}
+.legend.min{min-width:0;padding:7px 11px}
+.legend.min .lgt{padding:0}
+.legend.min .lgt::after{content:"  \25B8"}
+.legend.min .lgb{display:none}
+.legend h5{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.lg{display:flex;align-items:center;gap:8px;margin:4px 0}
+.lg svg{flex:none}
+.leaflet-control-layers{border-radius:12px!important;border:0!important;box-shadow:var(--shadow)!important;background:var(--panel)!important;color:var(--ink)!important;font:13px Onest,system-ui,sans-serif}
+.leaflet-bar{border:0!important;box-shadow:var(--shadow)!important;border-radius:10px!important;overflow:hidden}
+.leaflet-bar a{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.osm-dark{filter:invert(.92) hue-rotate(180deg) brightness(.95) contrast(.88) saturate(.6)}
+.leaflet-container{font-family:Onest,system-ui,sans-serif;background:var(--bg)}
+.leaflet-popup-content-wrapper{background:var(--panel);color:var(--ink);border-radius:14px;box-shadow:var(--shadow);padding:0;overflow:hidden}
+.leaflet-popup-tip{background:var(--panel)}
+.leaflet-popup-content{margin:0;width:300px!important;font-size:13.3px;line-height:1.45}
+.leaflet-container a.leaflet-popup-close-button{color:#fff;text-shadow:0 0 4px rgba(0,0,0,.6);top:6px;right:6px}
+.pp img{width:100%;height:170px;object-fit:cover;display:block;cursor:zoom-in}
+.pp .in{padding:10px 13px 12px}
+.pp h3{margin:0 0 2px;font-size:15.5px;letter-spacing:-.01em}
+.pp p{margin:6px 0}
+.pp .credit{font-size:10.5px;color:var(--faint);margin-top:8px}
+.pp .credit a{color:var(--faint)}
+.pp .hk{background:var(--ok-bg);color:var(--ok-ink);border-radius:9px;padding:6px 9px;margin:8px 0}
+.pp .wn{background:var(--ice-bg);color:var(--ice-ink);border-radius:9px;padding:6px 9px;margin:8px 0}
+.pp .nt{background:var(--chip);border-radius:9px;padding:6px 9px;margin:8px 0}
+.pp .lt{font-size:12px;color:var(--muted)}
+.pp .ps a{display:block;font-size:12px;margin-top:3px}
+.mk{display:grid;place-items:center;border-radius:50%;border:2px solid var(--casing);box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff}
+.mk svg{width:62%;height:62%}
+.lbl{background:var(--panel);color:var(--ink);border:0;border-radius:7px;box-shadow:var(--shadow);font:600 12px Onest,system-ui,sans-serif;padding:2px 7px}
+.lbl::before{display:none}
+/* overlay views */
+.view{display:none}
+.view.on{display:block}
+.tips{display:grid;gap:10px}
+.tip{border:1px solid var(--line);border-radius:13px;padding:11px 13px}
+.tip h4{margin:0 0 3px;font-size:14.5px}
+.tip p{margin:0;font-size:13.4px;color:var(--muted)}
+.tip .s{margin-top:5px;font-size:12px}
+.tip .s a{margin-right:10px}
+.light{display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap}
+.lbar{flex:1;min-width:110px;background:var(--chip);border-radius:10px;padding:7px 9px;font-size:12px;color:var(--muted)}
+.lbar b{display:block;color:var(--ink);font-size:13px}
+.lbar .tr{height:6px;border-radius:3px;background:linear-gradient(90deg,#2b3a55 0,#2b3a55 var(--a),#ffd166 var(--a),#ffb347 var(--b),#2b3a55 var(--b));margin-top:5px}
+.cmpwrap{overflow-x:auto}
+table.cmp{width:100%;border-collapse:collapse;font-size:13px;min-width:720px}
+table.cmp th,table.cmp td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+table.cmp td.n{white-space:nowrap}
+table.cmp tr.r{cursor:pointer}
+table.cmp tr.r:hover td{background:var(--hover)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0}
+.wide main{grid-template-columns:min(860px,70vw) minmax(0,1fr)}
+.srcgroup h4{margin:14px 0 6px;font-size:13px}
+.srcgroup a{display:block;font-size:13.4px;margin:4px 0}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;place-items:center;z-index:3000;cursor:zoom-out;padding:16px}
+.lightbox.on{display:grid}
+.lightbox img{max-width:100%;max-height:88vh;border-radius:10px}
+.lightbox div{color:#ddd;font-size:12px;margin-top:8px;text-align:center}
+@media (max-width:860px){
+  header.top{flex-wrap:wrap;gap:8px;padding:8px 16px}
+  nav.tabs{order:3;width:100%;margin-left:0;overflow-x:auto}
+  nav.tabs button{flex:1;white-space:nowrap}
+  .brand span{white-space:normal}
+  main,.wide main{grid-template-columns:minmax(0,1fr);grid-template-rows:46vh minmax(0,1fr)}
+  .brand{flex-basis:calc(100% - 50px)}
+  #map{grid-row:1}
+  #panel{grid-row:2;border-right:0;border-top:1px solid var(--line)}
+  .sec{padding:14px 16px}
+  .legend{display:none}
+  .leaflet-popup-content{width:260px!important}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat b{font-size:15px}
+  table.cmp{font-size:12px}
+  .cmpwrap{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <b>Карелия зимой на Туареге</b>
+      <span>Шесть маршрутов на неделю из Питера в новогодние: где ехать, где гулять, где ночевать</span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-v="routes" class="on">Маршруты</button>
+      <button data-v="cmp">Сравнить</button>
+      <button data-v="tips">Важно зимой</button>
+      <button data-v="src">Источники</button>
+    </nav>
+    <button class="theme" id="theme" title="Тема"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  </header>
+  <main>
+    <aside id="panel">
+      <div class="view on" id="v-routes"></div>
+      <div class="view" id="v-cmp"></div>
+      <div class="view" id="v-tips"></div>
+      <div class="view" id="v-src"></div>
+    </aside>
+    <div id="map"></div>
+  </main>
+</div>
+<div class="lightbox" id="lb"><figure style="margin:0"><img alt=""><div></div></figure></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+const D = window.KARELIA;
+const R = Object.fromEntries(D.routes.map(r => [r.id, r]));
+const S = D.stops;
+const DAYC = ["#e8590c","#1c7ed6","#2f9e44","#9c36b5","#f08c00","#0c8599","#d6336c","#5c940d"];
+const KIND = {
+  night:{t:"ночёвка", c:"#343a40"}, hike:{t:"прогулка", c:"#2f9e44"}, sight:{t:"смотреть", c:"#495057"},
+  sled:{t:"не на машине", c:"#1c7ed6"}, track:{t:"летний трофи", c:"#e8590c"}, town:{t:"по пути", c:"#868e96"}
+};
+const ICON = {
+  night:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="currentColor"/>',
+  hike:'<path d="M2.5 20 9 9l4 6.3L15.5 12l6 8z" fill="currentColor"/>',
+  sight:'<circle cx="12" cy="12" r="5" fill="currentColor"/>',
+  sled:'<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  track:'<path d="M4 18 10 6l4 8 2-3 4 7z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>',
+  town:'<circle cx="12" cy="12" r="4" fill="currentColor"/>'
+};
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hm = m => { m = Math.round(m); const h = Math.floor(m/60), mm = m%60; return h ? (mm ? `${h} ч ${mm} мин` : `${h} ч`) : `${mm} мин`; };
+const hh = m => (Math.round(m/6)/10).toString().replace(".", ",") + " ч";
+
+/* ---------- тема ---------- */
+const root = document.documentElement;
+let theme = "auto";
+try { theme = localStorage.getItem("kw-theme") || "auto"; } catch(e) {}
+const isDark = () => theme === "dark" || (theme === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+function applyTheme(){ if (theme === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", theme); syncBase(); restyle(); }
+document.getElementById("theme").onclick = () => {
+  theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("kw-theme", theme); } catch(e) {}
+  applyTheme();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (theme === "auto") { syncBase(); restyle(); } });
+
+/* ---------- карта ---------- */
+const map = L.map("map", {zoomControl:true, preferCanvas:false, zoomSnap:0.25}).setView([62.8, 33.2], 6);
+const attrOSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+const base = {
+  light: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution: attrOSM, className:"osm-tiles"}),
+  dark: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:19, attribution: attrOSM, className:"osm-tiles osm-dark"}),
+};
+const extra = {
+  "Топо Esri": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {maxZoom:19, attribution:"Esri, HERE, Garmin, OpenStreetMap"}),
+  "Спутник": L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {maxZoom:18, attribution:"Esri, Maxar, Earthstar"}),
+  "Рельеф": L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {maxZoom:17, attribution: attrOSM + ', SRTM, OpenTopoMap'}),
+};
+const schemeGroup = L.layerGroup();
+let baseChoice = "Схема";
+function syncBase(){
+  schemeGroup.clearLayers();
+  schemeGroup.addLayer(isDark() ? base.dark : base.light);
+}
+syncBase();
+schemeGroup.addTo(map);
+const layersCtl = L.control.layers(Object.assign({"Схема": schemeGroup}, extra), null, {position:"topright", collapsed:true}).addTo(map);
+map.on("baselayerchange", e => { baseChoice = e.name; restyle(); });
+
+const legend = L.control({position:"bottomleft"});
+legend.onAdd = () => {
+  const d = L.DomUtil.create("div", "legend");
+  const ln = (dash, w) => `<svg width="38" height="10"><line x1="2" y1="5" x2="36" y2="5" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" ${dash?`stroke-dasharray="${dash}"`:""}/></svg>`;
+  const mk = k => `<svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${KIND[k].c}"/><g transform="translate(5 5) scale(.58)" color="#fff">${ICON[k]}</g></svg>`;
+  d.innerHTML = `<button class="lgt" type="button">Легенда</button><div class="lgb"><h5>Дорога</h5>
+    <div class="lg">${ln("",5)} асфальт и чищеные дороги</div>
+    <div class="lg">${ln("9 7",4)} лесная дорога, зимой как повезёт</div>
+    <div class="lg">${ln("1 8",4)} снегоход, лёд, пешком</div>
+    <h5 style="margin-top:8px">Точки</h5>
+    <div class="lg">${mk("night")} ночёвка</div>
+    <div class="lg">${mk("hike")} прогулка 1-2 часа</div>
+    <div class="lg">${mk("sight")} посмотреть по пути</div>
+    <div class="lg">${mk("sled")} дальше без машины</div></div>`;
+  L.DomEvent.disableClickPropagation(d);
+  const small = () => map.getSize().y < 720 || map.getSize().x < 760;
+  if (small()) d.classList.add("min");
+  d.querySelector(".lgt").onclick = () => d.classList.toggle("min");
+  return d;
+};
+legend.addTo(map);
+
+/* ---------- геометрия ---------- */
+const lines = {}; // rid -> [{day, kind, casing, line}]
+const allBounds = L.latLngBounds([]);
+D.routes.forEach(r => {
+  lines[r.id] = [];
+  r.days.forEach((d, di) => d.legs.forEach(leg => {
+    const pts = leg.pts;
+    pts.forEach(p => allBounds.extend(p));
+    const casing = L.polyline(pts, {interactive:false});
+    const line = L.polyline(pts, {bubblingMouseEvents:false});
+    line.on("click", ev => { if (cur !== r.id) selectRoute(r.id); else { L.DomEvent.stop(ev); } });
+    line.on("mouseover", () => { if (!cur) hoverRoute(r.id); });
+    line.on("mouseout", () => { if (!cur) hoverRoute(null); });
+    line.bindTooltip(() => cur === r.id ? `День ${di+1}: ${esc(d.title)}` : esc(r.name), {sticky:true, className:"lbl", direction:"top", offset:[0,-6]});
+    lines[r.id].push({day:di, kind:leg.kind, casing, line});
+    casing.addTo(map); line.addTo(map);
+  }));
+});
+
+let cur = null, hov = null, hovDay = null;
+function styleFor(r, l){
+  const sel = cur === r.id, any = !!cur;
+  const dim = any && !sel;
+  const dayHot = sel && hovDay !== null;
+  const isHotDay = dayHot && l.day === hovDay;
+  let color = sel ? DAYC[l.day % DAYC.length] : r.color;
+  let w = sel ? 5 : 4;
+  if (!any && hov === r.id) w = 7;
+  if (isHotDay) w = 8;
+  let op = dim ? 0.18 : (dayHot && !isHotDay ? 0.35 : 0.95);
+  const dash = l.kind === "track" ? "9 7" : l.kind === "sled" ? "1 8" : null;
+  if (l.kind !== "road") w = Math.max(3, w - 1);
+  const sat = baseChoice === "Спутник";
+  return {
+    line: {color, weight:w, opacity:op, dashArray:dash, lineCap:"round", lineJoin:"round"},
+    casing: {color: sat ? "#000" : getComputedStyle(root).getPropertyValue("--casing").trim(), weight: l.kind === "road" ? w + 3 : 0, opacity: dim ? 0.1 : 0.85, lineCap:"round", lineJoin:"round"}
+  };
+}
+function restyle(){
+  D.routes.forEach(r => lines[r.id].forEach(l => { const s = styleFor(r, l); l.line.setStyle(s.line); l.casing.setStyle(s.casing); }));
+  if (cur) lines[cur].forEach(l => { l.casing.bringToFront(); });
+  if (cur) lines[cur].forEach(l => l.line.bringToFront());
+  else if (hov) lines[hov].forEach(l => { l.casing.bringToFront(); l.line.bringToFront(); });
+}
+function hoverRoute(id){ hov = id; restyle(); document.querySelectorAll(".card").forEach(c => c.style.borderColor = c.dataset.id === id ? R[c.dataset.id].color : ""); }
+
+/* ---------- маркеры ---------- */
+const markers = L.layerGroup().addTo(map);
+const mkIndex = {};
+function markerIcon(kind, color, size){
+  return L.divIcon({className:"", iconSize:[size,size], iconAnchor:[size/2,size/2], popupAnchor:[0,-size/2],
+    html:`<div class="mk" style="width:${size}px;height:${size}px;background:${color}"><svg viewBox="0 0 24 24">${ICON[kind]}</svg></div>`});
+}
+function popupHtml(id){
+  const s = S[id]; if (!s) return "";
+  let h = '<div class="pp">';
+  if (s.photo) h += `<img src="${esc(s.photo.src)}" alt="${esc(s.name)}" data-full="${esc(s.photo.src)}" data-cap="${esc(s.name)}. Фото: ${esc(s.photo.author)}, ${esc(s.photo.license)}">`;
+  h += `<div class="in"><h3>${esc(s.name)}</h3><span class="k ${s.kind}">${KIND[s.kind].t}</span>`;
+  if (s.light && (s.kind === "night")) h += `<span class="lt">светло 2 января ${s.light.rise}-${s.light.set}</span>`;
+  h += `<p>${esc(s.text)}</p>`;
+  if (s.hike) h += `<div class="hk"><b>Пешком:</b> ${esc(s.hike.time)}, ${esc(s.hike.dist)}</div>`;
+  if (s.winter) h += `<div class="wn"><b>Зимой:</b> ${esc(s.winter)}</div>`;
+  if (s.night) h += `<div class="nt"><b>Где спать:</b> ${esc(s.night)}</div>`;
+  if (s.src && s.src.length) h += `<div class="ps">${s.src.map(k => `<a href="${esc(D.src[k].url)}" target="_blank" rel="noopener">${esc(D.src[k].label)}</a>`).join("")}</div>`;
+  if (s.photo) h += `<div class="credit">Фото: <a href="${esc(s.photo.page)}" target="_blank" rel="noopener">${esc(s.photo.author || "Wikimedia Commons")}</a>, ${esc(s.photo.license)}</div>`;
+  h += "</div></div>";
+  return h;
+}
+function drawMarkers(rid){
+  markers.clearLayers();
+  for (const k in mkIndex) delete mkIndex[k];
+  if (!rid) {
+    // обзор: только ночёвки всех маршрутов
+    const seen = new Set();
+    D.routes.forEach(r => r.days.forEach(d => { if (d.night && !seen.has(d.night)) seen.add(d.night); }));
+    seen.forEach(id => {
+      const s = S[id];
+      const m = L.marker([s.lat, s.lon], {icon: markerIcon("night", "#343a40", 20), riseOnHover:true}).bindPopup(() => popupHtml(id), {maxWidth:300, minWidth:260});
+      m.bindTooltip(esc(s.name), {className:"lbl", direction:"right", offset:[10,0]});
+      markers.addLayer(m); mkIndex[id] = m;
+    });
+    return;
+  }
+  const r = R[rid];
+  const order = [];
+  r.days.forEach((d, di) => d.stops.forEach(id => { if (!order.find(o => o.id === id)) order.push({id, di}); }));
+  order.forEach(({id, di}) => {
+    const s = S[id];
+    const isNight = r.days.some(d => d.night === id);
+    let kind = isNight ? "night" : (s.kind === "night" ? "sight" : s.kind);
+    const size = kind === "night" ? 26 : kind === "town" ? 14 : 20;
+    const color = kind === "night" ? DAYC[di % DAYC.length] : KIND[kind].c;
+    const m = L.marker([s.lat, s.lon], {icon: markerIcon(kind, color, size), riseOnHover:true, zIndexOffset: kind === "night" ? 500 : 0})
+      .bindPopup(() => popupHtml(id), {maxWidth:300, minWidth:260, autoPanPadding:[30,30]});
+    m.bindTooltip(esc(s.name), {className:"lbl", direction:"right", offset:[12,0]});
+    markers.addLayer(m); mkIndex[id] = m;
+  });
+}
+
+/* ---------- панель: список ---------- */
+const vRoutes = document.getElementById("v-routes");
+const lvl = (n, c) => `<span class="lvl" style="--c:${c}">${[1,2,3].map(i => `<i class="${i<=n?"f":""}"></i>`).join("")}</span>`;
+function renderList(){
+  vRoutes.innerHTML = `<div class="sec">
+    <p class="lead">Нажми на маршрут, чтобы увидеть дни, точки и ночёвки. На карте можно переключить спутник и рельеф справа вверху. Свет посчитан на 2 января.</p>
+    <div class="cards">${D.routes.map(r => `
+      <div class="card" data-id="${r.id}" style="--c:${r.color}">
+        <h3>${esc(r.name)}</h3>
+        <p>${esc(r.tagline)}</p>
+        <div class="chips">
+          <span class="chip"><b>${r.days.length}</b> дн.</span>
+          <span class="chip"><b>${r.km.toLocaleString("ru")}</b> км</span>
+          <span class="chip">за рулём <b>${hh(r.summer ? r.min : r.winterMin)}</b></span>
+          <span class="chip">прогулок <b>${r.hikes}</b></span>
+          <span class="chip">${lvl(r.level, r.color)}${esc(r.levelTxt)}</span>
+        </div>
+      </div>`).join("")}
+    </div></div>`;
+  vRoutes.querySelectorAll(".card").forEach(c => {
+    c.onclick = () => selectRoute(c.dataset.id);
+    c.onmouseenter = () => hoverRoute(c.dataset.id);
+    c.onmouseleave = () => hoverRoute(null);
+  });
+}
+
+/* ---------- панель: маршрут ---------- */
+const svgHouse = '<svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z" fill="currentColor"/></svg>';
+function stopRow(id, r){
+  const s = S[id]; if (!s) return "";
+  const isNight = r.days.some(d => d.night === id);
+  const kind = isNight ? "night" : (s.kind === "night" ? "sight" : s.kind);
+  const th = s.photo ? `<img class="thumb" src="${esc(s.photo.src)}" alt="" loading="lazy">` : `<div class="thumb ph"><svg viewBox="0 0 24 24">${ICON[kind]}</svg></div>`;
+  let sub = "";
+  if (s.hike) sub = `<span class="k hike">пешком ${esc(s.hike.time)}</span>`;
+  else if (kind === "sled") sub = `<span class="k sled">без машины</span>`;
+  else if (kind === "track") sub = `<span class="k track">летний трофи</span>`;
+  else if (kind === "night") sub = `<span class="k night">ночёвка</span>`;
+  const short = s.text.split(". ")[0];
+  return `<div class="stop" data-s="${id}">${th}<div class="sn"><b>${esc(s.name)}</b><small>${sub}${esc(short)}</small></div></div>`;
+}
+function lightBar(name, l){
+  if (!l || !l.rise) return "";
+  const toPct = t => { const [h,m] = t.split(":").map(Number); return ((h*60+m - 7*60) / (11*60) * 100).toFixed(1) + "%"; };
+  return `<div class="lbar"><b>${esc(name)}</b>${l.rise} - ${l.set}, ${esc(l.txt)}<div class="tr" style="--a:${toPct(l.rise)};--b:${toPct(l.set)}"></div></div>`;
+}
+function renderRoute(rid){
+  const r = R[rid];
+  const nights = [...new Set(r.days.map(d => d.night).filter(Boolean))];
+  const srcKeys = new Set();
+  r.days.forEach(d => d.stops.forEach(id => (S[id]?.src || []).forEach(k => srcKeys.add(k))));
+  const lightPts = [...new Set(r.days.map(d => d.night).filter(Boolean))];
+  const lMin = lightPts.map(id => ({id, l:S[id].light})).filter(x => x.l).sort((a,b) => a.l.len - b.l.len);
+  const lShow = [lMin[lMin.length-1], lMin[0]].filter((x,i,a) => x && a.findIndex(y => y.id === x.id) === i);
+  vRoutes.innerHTML = `<div class="sec" style="--c:${r.color}">
+    <button class="back" id="back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 18l-6-6 6-6"/></svg>Все маршруты</button>
+    <div class="rhead"><div class="bar"></div><h2>${esc(r.name)}</h2><p class="tag">${esc(r.tagline)}</p></div>
+    <div class="stats">
+      <div class="stat"><b>${r.days.length}</b><span>дней</span></div>
+      <div class="stat"><b>${r.km.toLocaleString("ru")}</b><span>км на машине</span></div>
+      ${r.summer ? `<div class="stat"><b>${hh(r.min)}</b><span>за рулём по навигатору, летний тур</span></div>` : `<div class="stat"><b>${hh(r.winterMin)}</b><span>за рулём зимой, по навигатору ${hh(r.min)}</span></div>`}
+      <div class="stat"><b>${nights.length}</b><span>мест ночёвки</span></div>
+      <div class="stat"><b>${r.hikes}</b><span>прогулок на 1-2 часа</span></div>
+      <div class="stat"><b>${esc(r.minLightTxt.replace(" 00 мин",""))}</b><span>самый короткий светлый день</span></div>
+    </div>
+    <div class="light">${lShow.map(x => lightBar(S[x.id].name, x.l)).join("")}</div>
+    <div class="box fit"><h4>Кому подойдёт</h4>${esc(r.fit)}</div>
+    <div class="box car"><h4>Пройдёт ли Туарег</h4>${esc(r.touareg)}</div>
+    <div class="box warn"><h4>Обрати внимание</h4><ul>${r.watch.map(w => `<li>${esc(w)}</li>`).join("")}</ul></div>
+    <div class="days">${r.days.map((d, di) => `
+      <div class="day" data-d="${di}" style="--dc:${DAYC[di % DAYC.length]}">
+        <div class="dh"><div class="dnum">${di+1}</div><div class="dt"><b>${esc(d.title)}</b>
+          <small>${!d.km ? "без машины" : r.summer ? `${d.km} км, летом с инструктором ${hm(d.min)}` : `${d.km} км, по навигатору ${hm(d.min)}, зимой закладывай ${hm(d.winterMin)}`}</small></div></div>
+        ${d.note ? `<div class="dnote">${esc(d.note)}</div>` : ""}
+        <div class="stops">${d.stops.filter((id, i) => !(i === 0 && di > 0)).filter(id => id !== d.night || di === r.days.length - 1).map(id => stopRow(id, r)).join("")}</div>
+        ${d.night ? `<div class="night" data-s="${d.night}">${svgHouse}<div><b>Ночь: ${esc(S[d.night].name)}</b><br>${esc(S[d.night].night || "")}${S[d.night].light ? `<br><span style="color:var(--muted)">светло ${S[d.night].light.rise}-${S[d.night].light.set}</span>` : ""}</div></div>` : ""}
+      </div>`).join("")}
+    </div>
+    <div class="srcs"><b>Откуда факты</b>${[...srcKeys].map(k => `<a href="${esc(D.src[k].url)}" target="_blank" rel="noopener">${esc(D.src[k].label)}</a>`).join("")}</div>
+  </div>`;
+  document.getElementById("back").onclick = () => selectRoute(null);
+  vRoutes.querySelectorAll("[data-s]").forEach(el => el.onclick = () => openStop(el.dataset.s));
+  vRoutes.querySelectorAll(".day").forEach(el => {
+    const di = +el.dataset.d;
+    el.onmouseenter = () => { hovDay = di; restyle(); };
+    el.onmouseleave = () => { hovDay = null; restyle(); };
+    el.querySelector(".dh").onclick = () => fitDay(rid, di);
+  });
+  document.getElementById("panel").scrollTop = 0;
+}
+function fitDay(rid, di){
+  const b = L.latLngBounds([]);
+  R[rid].days[di].legs.forEach(l => l.pts.forEach(p => b.extend(p)));
+  if (b.isValid()) map.flyToBounds(b, {padding:[40,40], maxZoom:11, duration:.6});
+}
+function openStop(id){
+  const m = mkIndex[id]; const s = S[id];
+  if (!m || !s) return;
+  map.flyTo([s.lat, s.lon], Math.max(map.getZoom(), 9), {duration:.6});
+  setTimeout(() => m.openPopup(), 650);
+}
+function selectRoute(id, instant){
+  cur = id; hov = null; hovDay = null;
+  map.invalidateSize();
+  map.closePopup();
+  drawMarkers(id);
+  restyle();
+  if (id) {
+    renderRoute(id);
+    const b = L.latLngBounds([]);
+    R[id].days.forEach(d => d.legs.forEach(l => l.pts.forEach(p => b.extend(p))));
+    if (instant) map.fitBounds(b, {padding:[24,24], animate:false}); else map.flyToBounds(b, {padding:[30,30], duration:.7});
+    try { history.replaceState(null, "", "#" + id); } catch(e) {}
+  } else {
+    renderList();
+    map.flyToBounds(allBounds, {padding:[20,20], duration:.7});
+    try { history.replaceState(null, "", location.pathname); } catch(e) {}
+  }
+  showView("routes");
+}
+
+/* ---------- сравнение ---------- */
+function aurora(r){
+  const maxLat = Math.max(...r.days.flatMap(d => d.stops.map(id => S[id].lat)));
+  return maxLat > 65.5 ? "высокий" : maxLat > 64.5 ? "хороший" : maxLat > 62.5 ? "бывает" : "редко";
+}
+function renderCmp(){
+  const has = (r, id) => r.days.some(d => d.stops.includes(id));
+  document.getElementById("v-cmp").innerHTML = `<div class="sec">
+    <p class="lead">Все варианты рядом. Время за рулём с зимней поправкой: трасса в 1,3 раза дольше навигатора, лесные дороги вдвое. Нажми на строку, чтобы открыть маршрут.</p>
+    <div class="cmpwrap"><table class="cmp">
+      <tr><th>Маршрут</th><th>Дней</th><th>Км</th><th>За рулём</th><th>Свет, мин.</th><th>Прогулки</th><th>Кижи</th><th>Рускеала</th><th>Воттоваара</th><th>Сияние</th><th>Уровень</th></tr>
+      ${D.routes.map(r => `<tr class="r" data-id="${r.id}" style="--c:${r.color}">
+        <td><span class="dot"></span><b>${esc(r.name)}</b></td>
+        <td class="n">${r.days.length}</td><td class="n">${r.km.toLocaleString("ru")}</td>
+        <td class="n">${hh(r.summer ? r.min : r.winterMin)}${r.summer ? " летом" : ""}</td><td class="n">${esc(r.minLightTxt)}</td><td class="n">${r.hikes}</td>
+        <td>${has(r,"kizhi") ? "да" : ""}</td><td>${has(r,"ruskeala") ? "да" : ""}</td><td>${has(r,"vottovaara") ? "да" : ""}</td>
+        <td>${aurora(r)}</td><td class="n">${lvl(r.level, r.color)}${esc(r.levelTxt)}</td></tr>`).join("")}
+    </table></div>
+    <div class="tips" style="margin-top:16px">${D.routes.map(r => `<div class="tip" style="border-left:4px solid ${r.color}"><h4>${esc(r.name)}</h4><p>${esc(r.fit)}</p></div>`).join("")}</div>
+  </div>`;
+  document.querySelectorAll("tr.r").forEach(tr => tr.onclick = () => selectRoute(tr.dataset.id));
+}
+function renderTips(){
+  document.getElementById("v-tips").innerHTML = `<div class="sec">
+    <p class="lead">То, что повторяется во всех отчётах людей, которые ездили сюда зимой на своих машинах.</p>
+    <div class="light">${[["Сортавала","sortavala"],["Петрозаводск","petrozavodsk"],["Кемь","kem"],["Паанаярви","vartiolampi"]].map(([n,id]) => lightBar(n, S[id]?.light)).join("")}</div>
+    <div class="tips">${D.tips.map(t => `<div class="tip"><h4>${esc(t.t)}</h4><p>${esc(t.d)}</p>${t.src.length ? `<div class="s">${t.src.map(k => `<a href="${esc(D.src[k].url)}" target="_blank" rel="noopener">${esc(D.src[k].label.split(":")[0])}</a>`).join("")}</div>` : ""}</div>`).join("")}</div>
+  </div>`;
+}
+function renderSrc(){
+  const groups = [
+    ["Живые отчёты с drive2", ["uaz","sobol","sort24","north17","chrysler","bm"]],
+    ["Туроператоры, на которых подсматривали", ["kok","kok_all","kok_v","kok_bm","kok_t","kok_l","kw"]],
+    ["Гайды и медиа", ["ott","tj_vott","tj_paan","tj_kizhi","tj_girvas","dp"]],
+    ["Телеграм", ["ktp"]],
+  ];
+  document.getElementById("v-src").innerHTML = `<div class="sec">
+    <p class="lead">Сайты КарелияОК и Калевалы из-за границы не открываются, поэтому ссылки на копии в Web Archive. VK встретил капчей, Instagram без входа не пускает, на Reddit про зимнюю Карелию на машине почти ничего нет. Самое живое нашлось на drive2: там люди пишут, где застряли и сколько заплатили.</p>
+    ${groups.map(([t, ks]) => `<div class="srcgroup"><h4>${t}</h4>${ks.map(k => `<a href="${esc(D.src[k].url)}" target="_blank" rel="noopener">${esc(D.src[k].label)}</a>`).join("")}</div>`).join("")}
+    <div class="srcgroup"><h4>Данные карты</h4>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Дороги и точки: OpenStreetMap, маршруты через OSRM и Valhalla</a>
+      <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Фото: Wikimedia Commons, авторы указаны в карточках</a>
+    </div>
+  </div>`;
+}
+
+/* ---------- вкладки ---------- */
+function showView(v){
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-" + v));
+  document.getElementById("app").classList.toggle("wide", v === "cmp" && innerWidth > 860);
+  setTimeout(() => map.invalidateSize(), 50);
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showView(b.dataset.v));
+
+/* ---------- лайтбокс ---------- */
+const lb = document.getElementById("lb");
+document.addEventListener("click", e => {
+  const img = e.target.closest(".pp img");
+  if (img) { lb.querySelector("img").src = img.dataset.full; lb.querySelector("div").textContent = img.dataset.cap; lb.classList.add("on"); }
+});
+lb.onclick = () => lb.classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+
+renderCmp(); renderTips(); renderSrc();
+applyTheme();
+const start = location.hash.slice(1);
+setTimeout(() => {
+  map.invalidateSize();
+  if (R[start]) { selectRoute(start, true); }
+  else { renderList(); drawMarkers(null); map.fitBounds(allBounds, {padding:[20,20]}); restyle(); }
+  setTimeout(fitCurrent, 350);
+}, 0);
+function fitCurrent(){
+  map.invalidateSize();
+  const b = L.latLngBounds([]);
+  if (cur) R[cur].days.forEach(d => d.legs.forEach(l => l.pts.forEach(p => b.extend(p))));
+  map.fitBounds(cur ? b : allBounds, {padding:[22,22], animate:false});
+}
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fitCurrent, 250); });
+})();
+</script>
+</body>
+</html>

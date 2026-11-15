@@ -1,0 +1,107 @@
+import json, time, urllib.request, urllib.parse, sys
+Q = {
+ "spb":"Санкт-Петербург",
+ "korela":"Крепость Корела, Приозерск",
+ "hiidenvuori":"Хийденвуори",
+ "kurkiyoki":"Куркиёки",
+ "lahdenpohja":"Лахденпохья",
+ "sortavala":"Сортавала",
+ "ruskeala":"Горный парк Рускеала",
+ "paaso":"гора Паасо",
+ "helyulya":"Хелюля",
+ "ahinkoski":"Ахинкоски",
+ "leppasilta":"Леппясилта",
+ "kiryavalahti":"Кирьявалахти",
+ "lyaskelya":"Ляскеля",
+ "impilahti":"Импилахти",
+ "pitkyaranta":"Питкяранта",
+ "koirinoja":"Койриноя",
+ "salmi":"Салми, Питкярантский район",
+ "vidlitsa":"Видлица",
+ "tuloksa":"Тулокса",
+ "ilyinsky":"Ильинский, Олонецкий район",
+ "olonets":"Олонец",
+ "lodeynoe":"Лодейное Поле",
+ "staraya_ladoga":"Старая Ладога",
+ "nurmolitsy":"Нурмолицы",
+ "semiozerie":"Семиозерье, Карелия",
+ "irziyarvi":"Ирзиярви",
+ "tigvera":"Тигвера",
+ "syappevaara":"Сяппяваара",
+ "varlov_les":"Варлов Лес",
+ "pannila":"Паннила",
+ "kinerma":"Кинерма",
+ "vedlozero":"Ведлозеро",
+ "kolatselga":"Колатсельга",
+ "tulmozero":"Тулмозеро, Пряжинский район",
+ "kohtuselga":"Кохтусельга",
+ "koivuselga":"Койвусельга",
+ "kanabra":"Канабра",
+ "bolshie_gory":"Большие Горы, Олонецкий район",
+ "kukshegory":"Кукшегоры",
+ "syandeba":"Сяндеба",
+ "petrozavodsk":"Петрозаводск",
+ "chalna":"Чална",
+ "dolina_zaitsev":"Долина зайцев",
+ "martsialnye":"Марциальные Воды",
+ "kivach":"водопад Кивач",
+ "girvas":"Гирвас",
+ "porporog":"Пор-Порог",
+ "sampo":"гора Сампо",
+ "kondopoga":"Кондопога",
+ "medgora":"Медвежьегорск",
+ "sandarmokh":"Сандармох",
+ "povenets":"Повенец",
+ "velikaya_guba":"Великая Губа",
+ "oyatevshchina":"Оятевщина",
+ "kizhi":"Кижи, остров",
+ "tolvuya":"Толвуя",
+ "shunga":"Шуньга",
+ "gimoly":"Гимолы",
+ "vottovaara":"Воттоваара",
+ "sukkozero":"Суккозеро",
+ "segezha":"Сегежа",
+ "belomorsk":"Беломорск",
+ "besovy_sledki":"Бесовы следки",
+ "zalavruga":"Залавруга",
+ "kem":"Кемь",
+ "rabocheostrovsk":"Рабочеостровск",
+ "kalevala":"Калевала, Карелия",
+ "voknavolok":"Вокнаволок",
+ "kostomuksha":"Костомукша",
+ "louhi":"Лоухи",
+ "pyaozersky":"Пяозерский",
+ "olanga":"Оланга",
+ "kivakka":"Кивакка",
+ "vytegra":"Вытегра",
+ "andoma":"Андомская гора",
+ "pudozh":"Пудож",
+ "shalsky":"Шальский",
+ "besov_nos":"Бесов Нос",
+ "kuganavolok":"Куганаволок",
+ "podporozhye":"Подпорожье",
+ "mandrogi":"Верхние Мандроги",
+ "essoila":"Эссойла",
+ "pryazha":"Пряжа",
+ "muezersky":"Муезерский",
+ "rugozero":"Ругозеро",
+ "yushkozero":"Юшкозеро",
+ "lumivaara":"Лумиваара",
+}
+out = {}
+try: out = json.load(open("geo_raw.json"))
+except Exception: pass
+for k,q in Q.items():
+    if k in out: continue
+    url = "https://nominatim.openstreetmap.org/search?"+urllib.parse.urlencode({"q":q,"format":"json","limit":3,"countrycodes":"ru","accept-language":"ru"})
+    req = urllib.request.Request(url, headers={"User-Agent":"karelia-trip-planner/1.0"})
+    try:
+        r = json.load(urllib.request.urlopen(req, timeout=20))
+    except Exception as e:
+        r = []; print("ERR",k,e, file=sys.stderr)
+    out[k] = [{"lat":float(x["lat"]),"lon":float(x["lon"]),"type":x.get("type"),"name":x.get("display_name")[:110]} for x in r]
+    json.dump(out, open("geo_raw.json","w"), ensure_ascii=False, indent=1)
+    time.sleep(1.1)
+for k,v in out.items():
+    if v: print(f"{k:16} {v[0]['lat']:.4f},{v[0]['lon']:.4f} {v[0]['type']:12} {v[0]['name']}")
+    else: print(f"{k:16} --- NOT FOUND")

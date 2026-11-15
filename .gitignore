@@ -1,0 +1,4 @@
+build/cand/
+build/sheets/
+__pycache__/
+.DS_Store
