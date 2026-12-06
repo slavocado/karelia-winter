@@ -255,8 +255,12 @@ function setHash(id) {
 
 function renderDays() {
   const stays = staysFor(route);
+  const totalKm = route.days.reduce((total, day) => total + day.km, 0);
+  const dates = route.days[0].date
+    ? `${Number(route.days[0].date.slice(-2))}–${dateLabel(route.days.at(-1).date)} · `
+    : "";
   itinerary.innerHTML = `<h2 id="itinerary-title">По дням</h2>
-    <p class="plan-note">Время за рулём по навигатору за весь день. Зимой закладывай запас</p>
+    <p class="plan-note">${dates}${nights(route.days.length - 1)} · ≈ ${totalKm} км</p>
     <ul class="bases" aria-label="Где ночевать">
       ${Array.from(stays, ([id, count]) => `<li><button type="button" data-place="${id}">${icon("base")} ${esc(places[id].name)} · ${nights(count)}</button></li>`).join("")}
     </ul>
@@ -265,12 +269,13 @@ function renderDays() {
         const points = stops(day);
         const end = places[last(day)].name;
         const sleep = isOuting(day) ? `Выезд с возвращением · ${end}` : stays.has(last(day)) ? `Ночёвка · ${end}` : "Дорога домой";
+        const label = day.date ? dateLabel(day.date) : `День ${index + 1}`;
         return `<li class="day">
           <button type="button" class="day-select" data-day="${index}" aria-expanded="false" aria-controls="day-points-${index}">
-            <span class="day-number" aria-label="День ${index + 1}">${index + 1}</span>
+            <span class="day-number" aria-label="${label}">${day.date ? Number(day.date.slice(-2)) : index + 1}</span>
             <span class="day-name">${esc(dayName(day))}</span>
-            <span class="day-time" title="${day.km} км">≈ ${duration(day.minutes)}</span>
-            <span class="day-sleep">${esc(sleep)}</span>
+            <span class="day-time">${day.km} км</span>
+            <span class="day-sleep">${esc(sleep)} · ≈ ${duration(day.minutes)} за рулём</span>
           </button>
           <div class="day-points" id="day-points-${index}" hidden>
             ${Array.from(new Set(points.concat(last(day))), id => `<button type="button" class="point" data-place="${id}">${esc(places[id].name)}</button>`).join("")}
@@ -282,6 +287,11 @@ function renderDays() {
 
 function selectDay(index) {
   activeDay = index;
+  const date = route.days[index]?.date;
+  if (date && date !== sunDate.value) {
+    sunDate.value = date;
+    renderSunOverview();
+  }
   for (const button of itinerary.querySelectorAll("[data-day]")) {
     const selected = Number(button.dataset.day) === index;
     button.setAttribute("aria-expanded", selected);
