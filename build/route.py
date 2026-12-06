@@ -102,11 +102,12 @@ def leg(a_id, b_id, kind):
     return CACHE[key]
 
 
-for rid, days in ROUTES.items():
-    for day in days:
-        prev = day[0]
-        for item in day[1:]:
-            kind, nid = (item if isinstance(item, tuple) else ("road", item))
-            leg(prev, nid, kind)
-            prev = nid
-print("done", len(CACHE))
+if __name__ == "__main__":
+    for days in ROUTES.values():
+        for day in days:
+            prev = day[0]
+            for item in day[1:]:
+                kind, nid = (item if isinstance(item, tuple) else ("road", item))
+                leg(prev, nid, kind)
+                prev = nid
+    print("done", len(CACHE))

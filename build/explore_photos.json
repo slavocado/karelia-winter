@@ -1,0 +1,339 @@
+{
+  "vyartsilya": {
+    "src": "photos/place-vyartsilya.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B3%D1%82_%D0%92%D1%8F%D1%80%D1%82%D1%81%D0%B8%D0%BB%D1%8F_2.jpg%3Futm_source%3Dcommons.wikimedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
+    "author": "Scaut2002",
+    "license": "CC BY-SA 4.0",
+    "season": "Фото без снега"
+  },
+  "suistamo": {
+    "src": "photos/place-suistamo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Suistamon_kirkko.jpg",
+    "author": "MaSii",
+    "license": "Общественное достояние",
+    "season": "Фото без снега"
+  },
+  "leppasyurya": {
+    "src": "photos/place-leppasyurya.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BE%D1%81._%D0%BF%D1%80%D0%B8_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8_%D0%9B%D0%B5%D0%BF%D0%BF%D1%8F%D1%81%D1%8E%D1%80%D1%8C%D1%8F.jpg%3Futm_source%3Dcommons.wikimedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
+    "author": "Scaut2002",
+    "license": "CC BY-SA 4.0",
+    "season": "Зимнее фото"
+  },
+  "raikonkoski": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/6/68/Street_in_Raikonkoski.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Street_in_Raikonkoski.jpg",
+    "author": "Wikimedia Commons",
+    "season": "Снег на фото"
+  },
+  "loimola": {
+    "src": "https://railwayz.info/photolines/images/356/16119249042274_s.webp",
+    "page": "https://railwayz.info/photolines/station/4155",
+    "author": "Фотолинии",
+    "season": "Фото без снега"
+  },
+  "kollas": {
+    "src": "https://www.sotahistoriallisetkohteet.fi/binary/file/-/fid/4516",
+    "page": "https://www.sotahistoriallisetkohteet.fi/app/sights/view/-/id/151",
+    "author": "Военно-историческое общество Финляндии",
+    "season": "Архивное фото"
+  },
+  "suoyarvi": {
+    "src": "photos/place-suoyarvi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Suoj%C3%A4rvi.jpg",
+    "author": "Александр Соколов",
+    "license": "Общественное достояние",
+    "season": "Зимнее фото"
+  },
+  "kaipa": {
+    "src": "https://cdn.ruwiki.ru/commonswiki/files/6/6d/%D0%9A%D0%B0%D0%B9%D0%BF%D0%B0%D0%B0%2C_%D0%B1%D1%8B%D0%B2%D1%88%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%B9%D0%BF%D0%B0%D0%B0%2C_%D0%B1%D1%8B%D0%B2%D1%88%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB.jpg",
+    "author": "Wikimedia Commons",
+    "season": "Фото без снега"
+  },
+  "veshkelitsa": {
+    "src": "https://kareliya.ru/resources/doc-33747-ph-gallery-33754-middle.jpg",
+    "page": "https://kareliya.ru/useful/pryazha/veshkelica.html",
+    "author": "Карелия.ру",
+    "season": "Зимнее фото"
+  },
+  "porosozero": {
+    "src": "photos/place-porosozero.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82._%D0%9F%D0%BE%D1%80%D0%BE%D1%81%D0%BE%D0%B7%D0%B5%D1%80%D0%BE5.jpg",
+    "author": "Scaut2002",
+    "license": "CC BY-SA 4.0",
+    "season": "Фото без снега"
+  },
+  "gimoly": {
+    "src": "photos/gimoly_0.jpg",
+    "author": "Avsolov",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%83%D0%B5%D0%B7%D0%B5%D1%80%D1%81%D0%BA%D0%B8%D0%B9_%D1%80-%D0%BD,_%D0%93%D0%B8%D0%BC%D0%BE%D0%BB%D1%8B_(1).jpg",
+    "title": "Муезерский р-н, Гимолы (1).jpg",
+    "season": "Фото без снега"
+  },
+  "ruskeala": {
+    "src": "https://static.tildacdn.com/tild3361-3336-4136-b761-353561353464/_.jpeg",
+    "page": "https://igoratour.ru/blog/ruskeala",
+    "author": "Игора Тур",
+    "season": "Зимнее фото"
+  },
+  "ahvenkoski": {
+    "src": "https://cdn-st2.vigbo.com/u137173/115233/blog/6127668/6082906/79997083/1000-bf910260fcd1f2b37b4a45f82876a261.jpg",
+    "page": "https://prowalk.ru/blog/zimnjaja-ruskeala-i-vodopady-ahinkoski",
+    "author": "ProWalk",
+    "season": "Зимнее фото"
+  },
+  "rysya": {
+    "src": "https://hikarelia.ru/wp-content/uploads/2025/08/DSC02878.jpg",
+    "page": "https://hikarelia.ru/attractions/rysya-gora",
+    "author": "Привет, Карелия!",
+    "season": "Фото без снега"
+  },
+  "janis-lake": {
+    "src": "https://karelia-gardarika.ru/wp-content/uploads/2018/05/ozero-janisjarvi-1-500x333.jpg",
+    "page": "https://karelia-gardarika.ru/excursions-across-karelia/ozero-janisjarvi/",
+    "author": "Гардарика",
+    "season": "Фото без снега"
+  },
+  "hyamekoski": {
+    "src": "https://cs14.pikabu.ru/post_img/2022/01/07/11/1641582368142868191.jpg",
+    "page": "https://pikabu.ru/story/gyes_21_khyamekoski_8745340",
+    "author": "Отчёт на Пикабу",
+    "season": "Зимнее фото"
+  },
+  "valazma": {
+    "src": "https://tur-ray.ru/wp-content/uploads/2022/07/porog-valazminskiy-na-reke-suna.jpg",
+    "page": "https://tur-ray.ru/kareliya-vodopady.html",
+    "author": "Тур Рей",
+    "season": "Фото без снега"
+  },
+  "vottovaara": {
+    "src": "https://turclub-pik.ru/crop/600/400/uploads/routes/features/4325ef6d96762e7eace07e3c5f1c567f.jpeg.webp",
+    "page": "https://turclub-pik.ru/pohod/zimnyaya-vottovaara/",
+    "author": "Турклуб ПИК",
+    "season": "Зимнее фото"
+  },
+  "paaso": {
+    "src": "https://cs11.pikabu.ru/post_img/big/2019/03/14/8/1552571712135352795.jpg",
+    "page": "https://pikabu.ru/story/kareliya_sortavala_i_gora_paaso_6572281",
+    "author": "Отчёт на Пикабу",
+    "season": "Зимнее фото"
+  },
+  "hiidenvuori": {
+    "src": "https://kezling.ru/wp-media/hiidenvuori_007.jpg",
+    "page": "https://kezling.ru/travels/suomalainen-viikonloppu/hiidenvuori/",
+    "author": "Кезлинг",
+    "season": "Зимнее фото"
+  },
+  "koirinoja": {
+    "src": "https://tur-ray.ru/wp-content/uploads/2022/07/verhniy-koyrinoya-1.jpg",
+    "page": "https://tur-ray.ru/kareliya-vodopady.html",
+    "author": "Тур Рей",
+    "season": "Фото без снега"
+  },
+  "belye-mosty": {
+    "src": "photos/belye_mosty_0.jpg",
+    "author": "Александр Байдуков",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:White_Bridges_Waterfall.jpg",
+    "title": "White Bridges Waterfall.jpg",
+    "season": "Фото без снега"
+  },
+  "koli": {
+    "src": "https://www.koli.fi/wp-content/uploads/2023/11/koli_sininen_hetki_2-scaled-1920x1114.jpg",
+    "page": "https://www.koli.fi/ihastu/kansallismaisema/",
+    "author": "Koli.fi",
+    "season": "Зимнее фото"
+  },
+  "impilahti": {
+    "src": "photos/impilahti_2.jpg",
+    "author": "Keltainen sukellusven",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Impilahti_0004.jpg",
+    "title": "Impilahti 0004.jpg",
+    "season": "Фото без снега"
+  },
+  "sampo": {
+    "src": "photos/sampo_0.jpg",
+    "author": "Avsolov",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%9A%D0%BE%D0%BD%D1%87%D0%B5%D0%B7%D0%B5%D1%80%D0%BE_%D1%81_%D0%B3%D0%BE%D1%80%D1%8B_%D0%A1%D0%B0%D0%BC%D0%BF%D0%BE.jpg",
+    "title": "Вид на Кончезеро с горы Сампо.jpg",
+    "season": "Фото без снега"
+  },
+  "kivach": {
+    "src": "photos/kivach_0.jpg",
+    "author": "Macs24",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kivach_Waterfalls_at_winter.jpg",
+    "title": "Kivach Waterfalls at winter.jpg",
+    "season": "Зимнее фото"
+  },
+  "girvas-park": {
+    "src": "photos/girvas_0.jpg",
+    "author": "Vitold Muratov",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Waterfalls_Girvas_volkanic_bed.JPG",
+    "title": "Waterfalls Girvas volkanic bed.JPG",
+    "season": "Фото без снега"
+  },
+  "tolvuya": {
+    "src": "photos/tolvuya_0.jpg",
+    "author": "Шелковников Евгений Анатольевич",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D1%8F_%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D0%BE%D0%BD%D0%BE%D1%81%D1%86%D0%B0_(1878%D0%B3)_%D0%B2_%D0%A2%D0%BE%D0%BB%D0%B2%D1%83%D0%B5.jpg",
+    "title": "Церковь Георгия Победоносца (1878г) в Толвуе.jpg",
+    "season": "Фото без снега"
+  },
+  "rabocheostrovsk": {
+    "src": "photos/rabocheostrovsk_0.jpg",
+    "author": "Semenov.m7",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rabocheostrovsk00.jpg",
+    "title": "Rabocheostrovsk00.jpg",
+    "season": "Фото без снега"
+  },
+  "kalevala": {
+    "src": "photos/kalevala_0.jpg",
+    "author": "Ифения",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC_%D0%B6%D0%B8%D0%BB%D0%BE%D0%B9_%D0%9B%D0%B5%D0%BE%D0%BD%D1%82%D1%8C%D0%B5%D0%B2%D0%BE%D0%B9.JPG",
+    "title": "Дом жилой Леонтьевой.JPG",
+    "season": "Фото без снега"
+  },
+  "voknavolok": {
+    "src": "photos/voknavolok_0.jpg",
+    "author": "MaSii",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Vuokkiniemi1.jpg",
+    "title": "Vuokkiniemi1.jpg",
+    "season": "Фото без снега"
+  },
+  "kivakka": {
+    "src": "photos/vartiolampi_1.jpg",
+    "author": "Галина Николаевна Пантелеева",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D1%81_%D0%BA%D0%B0%D1%80%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%BE%D0%B9_%D0%B3%D0%BE%D1%80%D1%8B_%D0%9A%D0%B8%D0%B2%D0%B0%D0%BA%D0%BA%D0%B0_%D0%BD%D0%B0_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE_%D0%9F%D1%8F%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+    "title": "Вид с карельской горы Кивакка на озеро Пяозеро.jpg",
+    "season": "Зимнее фото"
+  },
+  "kivakkakoski": {
+    "src": "photos/kivakkakoski_1.jpg",
+    "author": "Andreykokin",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%B4%D0%BE%D0%BF%D0%B0%D0%B4_%D0%9A%D0%B8%D0%B2%D0%B0%D0%BA%D0%BA%D0%B0%D0%BA%D0%BE%D1%81%D0%BA%D0%B8.jpg",
+    "title": "Водопад Киваккакоски.jpg",
+    "season": "Фото без снега"
+  },
+  "koyonsaari": {
+    "src": "https://cs13.pikabu.ru/post_img/big/2021/02/24/5/161415258312132540.jpg",
+    "page": "https://pikabu.ru/story/zakat_na_ostrove_koyonsaari_8040135",
+    "author": "puleglot",
+    "season": "Зимнее фото"
+  },
+  "sorola-bay": {
+    "src": "https://static.tildacdn.com/tild6231-3333-4631-b737-333930353938/zwwjuQSYg09lFvv-xOmk.jpg",
+    "page": "https://sorola.ru/gallery",
+    "author": "Sorola Village",
+    "season": "Фото без снега"
+  },
+  "kiryavalahti": {
+    "src": "https://storage.yandexcloud.net/storage.yasno.media/nat-geo/images/2020/12/24/2539bd61d59249c7b4b451cd7696583b.max-2500x1500.jpg",
+    "page": "https://rtraveler.ru/photo/1350297/",
+    "author": "Алексей Фрилунд",
+    "season": "Зимнее фото"
+  },
+  "ristiniemi": {
+    "src": "https://po-karelii.ru/uploads/p8ion_bfxt4_0fc32c988d.webp",
+    "page": "https://po-karelii.ru/pitkyaranta/dostoprimechatelnosti/mys-ristiniemi-zhemchuzhina-karelskogo-berega",
+    "author": "По Карелии",
+    "season": "Фото без снега"
+  },
+  "pizanets": {
+    "src": "https://vodlozero.ru/upload/iblock/f7c/goht6bp20i588w1kzquh70cv2z3fl0i9.jpg",
+    "page": "https://vodlozero.ru/vottovaara/fotogalereya",
+    "author": "Нацпарк Водлозерский",
+    "season": "Фото без снега"
+  },
+  "lysuha": {
+    "src": "https://photo-review.ru/wp-content/uploads/gora-lysuha-1.jpg",
+    "page": "https://photo-review.ru/kareliya/gora-lysuha-i-finskie-ukrepleniya.html",
+    "author": "Photo Review",
+    "season": "Фото без снега"
+  },
+  "zalavruga": {
+    "src": "https://make-trip.ru/images/Materialy/karelia/petroglify/001.jpg",
+    "page": "https://make-trip.ru/karelia/belomorskie-petroglify",
+    "author": "Make Trip",
+    "season": "Фото без снега"
+  },
+  "paana-lake": {
+    "src": "https://rgo.ru/upload/content_block/images/7257cb11dba5269b70b4f6e28a8ed74f/ccae21924bedfdb807a0e95ba2d8d323.jpg?itok=hgWoloKx",
+    "page": "https://rgo.ru/activity/redaction/news/v-poiskakh-etalonnoy-karelii-surovoe-ocharovanie-paanayarvi/",
+    "author": "Владимир Горбатовский",
+    "season": "Зимнее фото"
+  },
+  "yastrebinoe": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Yastrebinoe_2014_%28View_from_rocks%29.jpg/1280px-Yastrebinoe_2014_%28View_from_rocks%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:Yastrebinoe_2014_%28View_from_rocks%29.jpg",
+    "author": "Georgy Gerasimov",
+    "license": "CC BY-SA 4.0",
+    "season": "Осеннее фото"
+  },
+  "kokkorevo": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/%D0%9A%D0%BE%D0%BA%D0%BA%D0%BE%D1%80%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BD%D0%B8%D0%BA_%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D1%8B%D1%85%D0%BE%D0%B4_%D0%BD%D0%B0_%D0%9B%D0%B0%D0%B4%D0%BE%D0%B6%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg/1280px-%D0%9A%D0%BE%D0%BA%D0%BA%D0%BE%D1%80%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BD%D0%B8%D0%BA_%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D1%8B%D1%85%D0%BE%D0%B4_%D0%BD%D0%B0_%D0%9B%D0%B0%D0%B4%D0%BE%D0%B6%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BA%D0%BA%D0%BE%D1%80%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%BD%D0%B8%D0%BA_%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%BE%D1%87%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B2%D1%8B%D1%85%D0%BE%D0%B4_%D0%BD%D0%B0_%D0%9B%D0%B0%D0%B4%D0%BE%D0%B6%D1%81%D0%BA%D0%BE%D0%B5_%D0%BE%D0%B7%D0%B5%D1%80%D0%BE.jpg",
+    "author": "Vladimir Pankratov",
+    "license": "CC BY-SA 4.0",
+    "season": "Летнее фото"
+  },
+  "osinovets": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/%D0%9E%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B5%D1%86%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%8F%D0%BA_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%281%29.jpg/960px-%D0%9E%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B5%D1%86%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%8F%D0%BA_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B5%D1%86%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%8F%D0%BA_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%281%29.jpg",
+    "author": "Красный",
+    "license": "CC BY-SA 4.0",
+    "season": "Зимнее фото"
+  },
+  "shlisselburg": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%D0%A8%D0%BB%D0%B8%D1%81%D1%81%D0%B5%D0%BB%D1%8C%D0%B1%D1%83%D1%80%D0%B3%2C_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%282%29.jpg/1280px-%D0%A8%D0%BB%D0%B8%D1%81%D1%81%D0%B5%D0%BB%D1%8C%D0%B1%D1%83%D1%80%D0%B3%2C_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A8%D0%BB%D0%B8%D1%81%D1%81%D0%B5%D0%BB%D1%8C%D0%B1%D1%83%D1%80%D0%B3%2C_%D0%BA%D1%80%D0%B5%D0%BF%D0%BE%D1%81%D1%82%D1%8C_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%282%29.jpg",
+    "author": "Николай Булыгин",
+    "license": "CC BY-SA 4.0",
+    "season": "Зимнее фото с воздуха"
+  },
+  "kobona": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/%D0%94%D0%B5%D1%80.%D0%9A%D0%BE%D0%B1%D0%BE%D0%BD%D0%B0_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%D0%B2%D0%B4%D0%BE%D0%BB%D1%8C_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_-_panoramio.jpg/1280px-%D0%94%D0%B5%D1%80.%D0%9A%D0%BE%D0%B1%D0%BE%D0%BD%D0%B0_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%D0%B2%D0%B4%D0%BE%D0%BB%D1%8C_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%80.%D0%9A%D0%BE%D0%B1%D0%BE%D0%BD%D0%B0_%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B0_%D0%B2%D0%B4%D0%BE%D0%BB%D1%8C_%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_-_panoramio.jpg",
+    "author": "Dmitriy Alekseenkoff",
+    "license": "CC BY-SA 3.0",
+    "season": "Весеннее фото"
+  },
+  "staraya-ladoga": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/2018_%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F_%D0%9B%D0%B0%D0%B4%D0%BE%D0%B3%D0%B0_%D0%A1%D0%BE%D0%BF%D0%BA%D0%B0_%D0%9E%D0%BB%D0%B5%D0%B3%D0%BE%D0%B2%D0%B0_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_DSC05045.jpg/1280px-2018_%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F_%D0%9B%D0%B0%D0%B4%D0%BE%D0%B3%D0%B0_%D0%A1%D0%BE%D0%BF%D0%BA%D0%B0_%D0%9E%D0%BB%D0%B5%D0%B3%D0%BE%D0%B2%D0%B0_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_DSC05045.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:2018_%D0%A1%D1%82%D0%B0%D1%80%D0%B0%D1%8F_%D0%9B%D0%B0%D0%B4%D0%BE%D0%B3%D0%B0_%D0%A1%D0%BE%D0%BF%D0%BA%D0%B0_%D0%9E%D0%BB%D0%B5%D0%B3%D0%BE%D0%B2%D0%B0_%D0%BC%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_DSC05045.jpg",
+    "author": "Reshinna",
+    "license": "CC BY-SA 4.0",
+    "season": "Летнее фото"
+  },
+  "storozhno": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/%D0%A1%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%BE_%D0%9C%D0%B0%D1%8F%D0%BA.jpg/1280px-%D0%A1%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%BE_%D0%9C%D0%B0%D1%8F%D0%BA.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%BE%D1%80%D0%BE%D0%B6%D0%BD%D0%BE_%D0%9C%D0%B0%D1%8F%D0%BA.jpg",
+    "author": "Eseyf",
+    "license": "CC BY-SA 4.0",
+    "season": "Летнее фото"
+  },
+  "vidlitsa-mouth": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/%D0%A0%D0%B5%D0%BA%D0%B0_%D0%92%D0%B8%D0%B4%D0%BB%D0%B8%D1%86%D0%B0%2C_%D1%80%D1%8F%D0%B4%D0%BE%D0%BC_%D1%81_%D1%83%D1%81%D1%82%D1%8C%D0%B5%D0%BC.jpg/1280px-%D0%A0%D0%B5%D0%BA%D0%B0_%D0%92%D0%B8%D0%B4%D0%BB%D0%B8%D1%86%D0%B0%2C_%D1%80%D1%8F%D0%B4%D0%BE%D0%BC_%D1%81_%D1%83%D1%81%D1%82%D1%8C%D0%B5%D0%BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D0%BA%D0%B0_%D0%92%D0%B8%D0%B4%D0%BB%D0%B8%D1%86%D0%B0%2C_%D1%80%D1%8F%D0%B4%D0%BE%D0%BC_%D1%81_%D1%83%D1%81%D1%82%D1%8C%D0%B5%D0%BC.jpg",
+    "author": "Avsolov",
+    "license": "CC BY-SA 4.0",
+    "season": "Фото без снега"
+  },
+  "tuloksa-mouth": {
+    "src": "https://www.plantarium.ru/dat/places/8/899/82899_334dbc29.jpg",
+    "page": "https://www.plantarium.ru/page/landscape/id/82899.html",
+    "author": "Алексей Титов",
+    "season": "Летнее фото"
+  }
+}
