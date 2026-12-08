@@ -17,7 +17,7 @@
 <body>
   <header class="masthead">
     <h1>Карелия зимой</h1>
-    <p>На неделю из Петербурга</p>
+    <p>2–6 или 2–7 января · из Петербурга</p>
     <nav class="map-modes" aria-label="Режим карты">
       <button id="places-mode" type="button" aria-pressed="false">Места и дороги</button>
       <button id="routes-mode" type="button" aria-pressed="false">Маршруты</button>
@@ -45,8 +45,9 @@
       <div class="legend" id="route-legend" aria-label="Обозначения на карте" hidden>
         <span><i class="legend-pin" data-kind="base" aria-hidden="true"></i> Ночёвка</span>
         <span><i class="legend-pin" data-kind="nature" aria-hidden="true"></i> Точка интереса</span>
-        <span><i class="legend-line" aria-hidden="true"></i> Переезд</span>
+        <span><i class="legend-line directed" aria-hidden="true"></i> Переезд</span>
         <span><i class="legend-line dash" aria-hidden="true"></i> Выезд из базы</span>
+        <span id="viewpoint-legend" hidden><i class="legend-pin" data-kind="viewpoint" aria-hidden="true"></i> Заезд по желанию</span>
       </div>
       <div class="legend" id="places-legend" aria-label="Обозначения на карте" hidden>
         <span><i class="legend-pin" data-kind="nature" aria-hidden="true"></i> Место</span>

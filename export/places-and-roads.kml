@@ -30,6 +30,24 @@ https://parkladoga.ru/totravel/vidy-turov/ekologicheskie-marshruty-i-tropy/ekolo
       </Point>
     </Placemark>
     <Placemark>
+      <name>Гора Кухавуори</name>
+      <description>Смотровая в Сортавале
+Подъём из парка Ваккосалми к виду на Сортавалу и залив Ляппяярви. Есть видовые площадки на холме и смотровая башня
+https://gov10.ru/news/26-10-2026-vodonapornoy-bashne-na-gore-kukhavuori-v-sortavale-ispolnilos-100-let/</description>
+      <Point>
+        <coordinates>30.67170,61.70575</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Рауталахти и залив Ораванселькя</name>
+      <description>Тропа вдоль шхер
+Сосны и скалы над ладожским заливом. Метка у стоянки у начала тропы «Северная Фиваида». Для тропы нужно разрешение нацпарка
+https://parkladoga.ru/upload/iblock/b7d/4mgvuxej9qlgxcpjpxxsf3dnv3szyrxm/Ladozhskie-shkhery-Severnaya-Fivaida_1.PDF</description>
+      <Point>
+        <coordinates>30.86447,61.75404</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
       <name>Залив Импилахти</name>
       <description>Берег Ладоги
 Узкий залив между лесистыми склонами. Метка со стороны посёлка, у вершины залива
@@ -42,9 +60,36 @@ https://ru.wikipedia.org/wiki/Импилахти</description>
       <name>Мыс Ристиниеми</name>
       <description>Открытая Ладога
 Каменный мыс недалеко от Питкяранты с видом на открытую воду. К берегу ведёт пешая тропа со стороны Юляристиоя
-https://po-karelii.ru/pitkyaranta/dostoprimechatelnosti/mys-ristiniemi-zhemchuzhina-karelskogo-berega</description>
+https://parkladoga.ru/press/articles/biznes-sovety/mys-ristiniemi-pitkyarantskiy-rayon/</description>
       <Point>
         <coordinates>31.48497,61.53620</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Кинерма</name>
+      <description>Деревня среди холмов
+Деревня с деревянными домами и елями на пологом холме. От трассы около 7 км в одну сторону через Ведлозеро
+https://kinerma.ru/</description>
+      <Point>
+        <coordinates>32.82664,61.52629</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Порог Большой Толли</name>
+      <description>Берег Шуи
+Короткий заезд к реке у посёлка Матросы. С берега видно порог, каменные плиты и сосны над водой. Если подъезд занесло, последнюю часть можно пройти пешком
+https://ticrk.ru/putevoditel/dostoprimechatelnosti-karelii/prirodnye-dostoprimechatelnosti-karelii/reki-karelii/splavnye-reki/reka-shuya/</description>
+      <Point>
+        <coordinates>33.78377,61.77903</coordinates>
+      </Point>
+    </Placemark>
+    <Placemark>
+      <name>Чёртов Стул</name>
+      <description>Панорама Онего
+Скальная площадка над Петрозаводской губой. Сверху видно Онего и город на другом берегу. Последний участок пешком со стороны Соломенного
+https://hikarelia.ru/attractions/chertov-stul</description>
+      <Point>
+        <coordinates>34.39252,61.84000</coordinates>
       </Point>
     </Placemark>
     <Placemark>

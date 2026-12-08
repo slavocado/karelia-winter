@@ -17,12 +17,14 @@ C.update({
     "sorola-bay": (61.48102, 30.21747),
     "hiidenvuori-start": (61.71472, 30.98214),
     "koirinoja-stop": (61.65173, 31.41216),
+    "petrozavodsk-station": (61.78481, 34.34612),
 })
 
 PLACES = {
     "spb": ("Санкт-Петербург", "Старт и финиш", "", ""),
-    "sortavala": ("Сортавала", "Домик в окрестностях Сортавалы или жильё в городе", "Отсюда удобно ездить к скалам, водопадам и мраморному каньону", ""),
-    "petrozavodsk": ("Петрозаводск", "Жильё в городе или домик к северу от него", "Удобная база для выездов к Кивачу, Гирвасу и Кончезеру", ""),
+    "sortavala": ("Сортавала", "Жильё в Сортавале или окрестностях", "Первые две ночи вдвоём. Отсюда удобно съездить к скалам, водопадам и мраморному каньону", ""),
+    "petrozavodsk": ("Петрозаводск", "Общий дом в Петрозаводске или окрестностях", "Заселение 4 января после встречи на вокзале. Отсюда можно съездить на Сампо, Кивач или Чёртов Стул", ""),
+    "petrozavodsk-station": ("Вокзал Петрозаводска", "Встреча друзей 4 января", "Площадь Гагарина, 3. Утренняя «Ласточка» из Петербурга прибывает по расписанию в 11:57. Время встречи зависит от вашего переезда с Ладоги", "https://petrozavodsk.dzvr.ru/"),
     "lahdenpohja": ("Лахденпохья", "Домик у Ладоги или в Ихале", "База на 2–5 января, чтобы съездить на Койонсаари и к Долине водопадов", ""),
     "lyaskelya": ("Ляскеля", "Домик в Ляскеле или Импилахти", "База на 5–8 января для выездов в Рускеалу и на Хийденвуори", ""),
     "olonets": ("Олонец", "Ночёвка в Олонце или Лодейном Поле", "Остановка на ночь с 8 на 9 января перед дорогой домой", ""),
@@ -44,6 +46,12 @@ PLACES = {
 }
 
 RUSKEALA = ["sortavala", "ahvenkoski", "ruskeala", "sortavala"]
+CHOSEN_ROUTE = "two-bases"
+VIEWPOINTS = {
+    ("spb", "sortavala"): ["kuhavuori", "paaso"],
+    ("sortavala", "petrozavodsk"): ["kiryavalahti", "rautalahti", "ristiniemi", "kinerma", "tolli"],
+    ("petrozavodsk", "petrozavodsk"): ["devils-chair", "kivach"],
+}
 ITINERARIES = [
     ("ladoga", "Один домик у Ладоги", "Сортавала и четыре выезда с возвращением", [
         ["spb", "sortavala"],
@@ -53,12 +61,10 @@ ITINERARIES = [
         ["sortavala", "waterfall-valley", "sortavala"],
         ["sortavala", "spb"],
     ]),
-    ("two-bases", "Ладога и Онего", "Три ночи под Сортавалой, три под Петрозаводском", [
+    (CHOSEN_ROUTE, "Ладожское + Онежское", "Две ночи вдвоём, затем общий дом под Петрозаводском", [
         ["spb", "sortavala"],
         RUSKEALA,
-        ["sortavala", "paaso", "hiidenvuori", "sortavala"],
-        ["sortavala", "impilahti", "petrozavodsk"],
-        ["petrozavodsk", "kivach", "girvas-park", "petrozavodsk"],
+        ["sortavala", "impilahti", "petrozavodsk-station", "petrozavodsk"],
         ["petrozavodsk", "sampo", "petrozavodsk"],
         ["petrozavodsk", "spb"],
     ]),
@@ -86,12 +92,27 @@ def build_route(route):
             "km": round(sum(segment["dist"] for segment in segments) / 1000),
             "minutes": round(sum(segment["dur"] for segment in segments) / 60),
         })
-        if route_id == "ladoga-loop":
+        if route_id in (CHOSEN_ROUTE, "ladoga-loop"):
             days[-1]["date"] = TRIP_DATES[index].isoformat()
-    return {"id": route_id, "name": name, "summary": summary, "days": days}
+        if route_id == CHOSEN_ROUTE:
+            viewpoints = VIEWPOINTS.get((path[0], path[-1]))
+            if viewpoints:
+                days[-1]["viewpoints"] = viewpoints
+    result = {"id": route_id, "name": name, "summary": summary, "days": days}
+    if route_id == CHOSEN_ROUTE:
+        result["extraDay"] = {
+            "path": ["petrozavodsk"],
+            "lines": [],
+            "km": 0,
+            "minutes": 0,
+            "date": days[-1]["date"],
+            "viewpoints": VIEWPOINTS["petrozavodsk", "petrozavodsk"],
+        }
+        result["extendedReturnDate"] = TRIP_DATES[len(paths)].isoformat()
+    return result
 
 
-def write_loop_kml(route, places):
+def write_route_kml(route, places):
     root = ET.Element("kml", xmlns="http://www.opengis.net/kml/2.2")
     document = ET.SubElement(root, "Document")
     ET.SubElement(document, "name").text = route["name"]
@@ -116,7 +137,7 @@ def write_loop_kml(route, places):
         lat, lon = place["coords"]
         ET.SubElement(ET.SubElement(placemark, "Point"), "coordinates").text = f"{lon:.5f},{lat:.5f}"
     ET.indent(root)
-    ET.ElementTree(root).write(ROOT / "export" / "ladoga-loop.kml", encoding="utf-8", xml_declaration=True)
+    ET.ElementTree(root).write(ROOT / "export" / f"{route['id']}.kml", encoding="utf-8", xml_declaration=True)
 
 
 def main():
@@ -129,9 +150,13 @@ def main():
     }
     for key, (name, label, text, source) in PLACES.items():
         photo_key = photo_keys.get(key, key)
+        explore_photo = EXPLORE_PHOTOS.get(key) or EXPLORE_PHOTOS.get(photo_key)
+        photo = PHOTO_DATA.get(photo_key, {}).get("photo")
+        if explore_photo and (explore_photo.get("season", "").startswith("Зимнее фото") or not photo):
+            photo = explore_photo
         places[key] = {
             "name": name, "label": label, "text": text, "source": source,
-            "coords": C[key], "photo": PHOTO_DATA.get(photo_key, {}).get("photo") or EXPLORE_PHOTOS.get(photo_key),
+            "coords": C[key], "photo": photo,
             "sun": trip_sun(*C[key]),
         }
     data = {"places": places, "routes": [build_route(route) for route in ITINERARIES]}
@@ -139,8 +164,8 @@ def main():
         "window.KARELIA_PLANNER = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"
     )
     for route in data["routes"]:
-        if route["id"] == "ladoga-loop":
-            write_loop_kml(route, places)
+        if route["id"] in (CHOSEN_ROUTE, "ladoga-loop"):
+            write_route_kml(route, places)
         print(route["id"], [(day["km"], day["minutes"]) for day in route["days"]])
 
 

@@ -2,6 +2,7 @@
 
 const { places, routes } = window.KARELIA_PLANNER;
 const { groups, items } = window.KARELIA_EXPLORE;
+const placesById = new Map(items.filter(item => item.coords).map(item => [item.id, item]));
 const routeList = document.querySelector("#routes");
 const itinerary = document.querySelector("#itinerary");
 const explore = document.querySelector("#explore");
@@ -11,14 +12,9 @@ const mapContainer = document.querySelector("#map");
 const mapReset = document.querySelector("#map-reset");
 const sunDate = document.querySelector("#sun-date");
 const sunOverview = document.querySelector("#sun-overview");
+const chosenRouteId = "two-bases";
 const ladogaGroups = new Set(["skerries", "ladoga-west", "ladoga-south", "ladoga-east", "ladoga"]);
-const referencePlaces = [
-  ["koyonsaari", "Койонсаари"],
-  ["kivach", "Кивач"],
-  ["vottovaara", "Воттоваара"],
-  ["rabocheostrovsk", "Белое море"],
-  ["paana-lake", "Паанаярви"],
-].map(([id, name]) => ({ item: items.find(item => item.id === id), name }));
+const referencePlaces = ["sortavala", "petrozavodsk"];
 const paths = {
   base: '<path d="M2 11 12 3l10 8-2 2-2-1.6V21h-4v-6h-4v6H6v-9.6L4 13z"/>',
   nature: '<path d="m2 20 7-12 4 6 3-4 6 10z"/>',
@@ -32,7 +28,8 @@ const esc = value => String(value).replace(/[&<>"]/g, char => ({
 const first = day => day.path[0];
 const last = day => day.path.at(-1);
 const stops = day => day.path.slice(1, -1);
-const isOuting = day => first(day) === last(day);
+const isRest = day => day.path.length === 1;
+const isOuting = day => !isRest(day) && first(day) === last(day);
 const nights = count => `${count} ${count === 1 ? "ночь" : count < 5 ? "ночи" : "ночей"}`;
 
 function staysFor(route) {
@@ -52,6 +49,7 @@ function duration(minutes) {
 }
 
 function dayName(day) {
+  if (isRest(day)) return "Свободный день у дома";
   const highlights = stops(day).map(id => places[id].name);
   if (isOuting(day)) return highlights.join(" и ");
   if (highlights.length) return highlights.join(" и ");
@@ -65,9 +63,10 @@ const selectedSun = place => place.sun?.[sunDate.value];
 function renderSunOverview() {
   sunOverview.innerHTML = `<table class="sun-table">
     <thead><tr><th scope="col">МСК</th><th scope="col">Восход</th><th scope="col">Полдень</th><th scope="col">Закат</th></tr></thead>
-    <tbody>${referencePlaces.map(({ item, name }) => {
-      const sun = selectedSun(item);
-      return `<tr><th scope="row"><button type="button" data-feature="${item.id}">${name}</button></th>
+    <tbody>${referencePlaces.map(id => {
+      const place = places[id];
+      const sun = selectedSun(place);
+      return `<tr><th scope="row"><button type="button" data-place="${id}">${esc(place.name)}</button></th>
         <td>${time(sun.rise)}</td><td>${time(sun.noon)}</td><td>${time(sun.set)}</td></tr>`;
     }).join("")}</tbody>
   </table>
@@ -107,6 +106,7 @@ function popup(place, kind, count) {
 
 const map = window.L && L.map(mapContainer, { zoomSnap: 0.25 });
 const roadLayer = map && L.layerGroup().addTo(map);
+const directionLayer = map && L.layerGroup().addTo(map);
 const pinLayer = map && L.layerGroup().addTo(map);
 const features = new Map();
 let route;
@@ -115,6 +115,7 @@ let markers = new Map();
 let currentPopup = null;
 
 if (map) {
+  map.on("moveend", drawDirections);
   map.on("popupopen", event => { currentPopup = event.popup; });
   map.on("popupclose", event => { if (currentPopup === event.popup) currentPopup = null; });
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -127,13 +128,14 @@ if (map) {
   mapReset.disabled = true;
 }
 
-function fitMap(days) {
+function fitMap(days, viewpoints) {
   if (!map) return;
   const bounds = L.latLngBounds([]);
   for (const day of days) {
     for (const line of day.lines) bounds.extend(L.latLngBounds(line));
     for (const id of day.path) bounds.extend(places[id].coords);
   }
+  for (const id of viewpoints) bounds.extend(placesById.get(id).coords);
   fitBounds(bounds);
 }
 
@@ -148,7 +150,7 @@ function addMarker(place, kind, count) {
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
     popupAnchor: [0, -size / 2],
-    html: `<div class="pin ${kind}" style="width:${size}px;height:${size}px">${icon(kind)}</div>`,
+    html: `<div class="pin ${kind}" style="width:${size}px;height:${size}px">${icon(kind === "viewpoint" ? "nature" : kind)}</div>`,
   });
   const marker = L.marker(place.coords, {
     icon: pin, title: place.name, zIndexOffset: kind === "base" ? 500 : 0,
@@ -160,6 +162,58 @@ function addMarker(place, kind, count) {
   return marker;
 }
 
+function drawDirections() {
+  if (!map || !route || !explore.hidden) return;
+  directionLayer.clearLayers();
+  const days = activeDay === null ? route.days.filter(day => !isOuting(day)) : [route.days[activeDay]];
+  const zoom = map.getZoom();
+  const pixels = map.getPixelBounds();
+  const visible = L.bounds(pixels.min.add([18, 18]), pixels.max.subtract([18, 25]));
+  const occupied = Array.from(markers.values(), marker => map.project(marker.getLatLng(), zoom));
+  let count = 0;
+  for (const day of days) {
+    const points = day.lines.flat().map(coords => map.project(coords, zoom));
+    const lengths = points.slice(1).map((point, index) => point.distanceTo(points[index]));
+    const total = lengths.reduce((sum, length) => sum + length, 0);
+    if (total < 55) continue;
+    const spacing = total / Math.max(1, Math.round(total / 135));
+    // A quarter interval leaves room for arrows in both directions on overlapping roads.
+    const offset = spacing / 4;
+    let traveled = 0;
+    for (let index = 0; index < lengths.length; index += 1) {
+      const length = lengths[index];
+      if (!length) continue;
+      const start = points[index];
+      const end = points[index + 1];
+      const clipped = L.LineUtil.clipSegment(start, end, visible);
+      if (clipped) {
+        const from = traveled + start.distanceTo(clipped[0]);
+        const to = traveled + start.distanceTo(clipped[1]);
+        const angle = Math.atan2(end.y - start.y, end.x - start.x) * 180 / Math.PI;
+        const firstArrow = offset + Math.ceil((from - offset) / spacing) * spacing;
+        for (let distance = firstArrow; distance < to; distance += spacing) {
+          const point = start.add(end.subtract(start).multiplyBy((distance - traveled) / length));
+          if (occupied.some(position => position.distanceTo(point) < 30)) continue;
+          occupied.push(point);
+          const icon = L.divIcon({
+            className: "route-arrow",
+            iconSize: [16, 16],
+            html: `<svg viewBox="0 0 16 16" aria-hidden="true" style="transform:rotate(${angle}deg)">
+              <path class="route-arrow-halo" d="M5 3l6 5-6 5"/><path d="M5 3l6 5-6 5"/>
+            </svg>`,
+          });
+          L.marker(map.unproject(point, zoom), { icon, interactive: false, keyboard: false, zIndexOffset: -1000 }).addTo(directionLayer);
+          if (++count === 12) return;
+        }
+      }
+      traveled += length;
+    }
+  }
+}
+
+const viewpointsFor = days => [...new Set(days.flatMap(day => day.viewpoints || []))]
+  .filter(id => placesById.has(id));
+
 function drawMap() {
   if (!map) return;
   roadLayer.clearLayers();
@@ -167,7 +221,9 @@ function drawMap() {
   markers = new Map();
   const stays = staysFor(route);
   const days = activeDay === null ? route.days : [route.days[activeDay]];
-  fitMap(days);
+  const viewpoints = viewpointsFor(days);
+  document.querySelector("#viewpoint-legend").hidden = !viewpoints.length;
+  fitMap(days, viewpoints);
   const lines = [...days.filter(day => !isOuting(day)), ...days.filter(isOuting)];
   for (const day of lines) {
     const dashArray = isOuting(day) ? "7 7" : undefined;
@@ -179,6 +235,8 @@ function drawMap() {
     const kind = stays.has(id) ? "base" : id === "spb" ? "start" : "nature";
     markers.set(id, addMarker(place, kind, stays.get(id)));
   }
+  for (const id of viewpoints) markers.set(id, addMarker(placesById.get(id), "viewpoint"));
+  drawDirections();
 }
 
 function fitExplore(group) {
@@ -197,6 +255,7 @@ function fitExplore(group) {
 function drawExplore(group) {
   if (!map) return;
   roadLayer.clearLayers();
+  directionLayer.clearLayers();
   pinLayer.clearLayers();
   features.clear();
   fitExplore(group);
@@ -259,11 +318,22 @@ function renderDays() {
   const dates = route.days[0].date
     ? `${Number(route.days[0].date.slice(-2))}–${dateLabel(route.days.at(-1).date)} · `
     : "";
+  const viewpoints = viewpointsFor(route.days);
+  const tripLengths = route.extraDay ? `<div class="trip-lengths" role="group" aria-label="Длительность поездки">
+    ${[5, 6].map(length => `<button type="button" data-length="${length}" aria-pressed="${route.days.length === length}">${length} дней</button>`).join("")}
+  </div>` : "";
   itinerary.innerHTML = `<h2 id="itinerary-title">По дням</h2>
+    ${tripLengths}
     <p class="plan-note">${dates}${nights(route.days.length - 1)} · ≈ ${totalKm} км</p>
     <ul class="bases" aria-label="Где ночевать">
       ${Array.from(stays, ([id, count]) => `<li><button type="button" data-place="${id}">${icon("base")} ${esc(places[id].name)} · ${nights(count)}</button></li>`).join("")}
     </ul>
+    ${viewpoints.length ? `<details class="route-viewpoints">
+      <summary>Виды по пути · ${viewpoints.length}</summary>
+      <ul class="viewpoint-list">${viewpoints.map(id =>
+        `<li><button type="button" class="point" data-place="${esc(id)}">${esc(placesById.get(id).name)}</button></li>`
+      ).join("")}</ul>
+    </details>` : ""}
     <ol class="days">
       ${route.days.map((day, index) => {
         const points = stops(day);
@@ -275,7 +345,7 @@ function renderDays() {
             <span class="day-number" aria-label="${label}">${day.date ? Number(day.date.slice(-2)) : index + 1}</span>
             <span class="day-name">${esc(dayName(day))}</span>
             <span class="day-time">${day.km} км</span>
-            <span class="day-sleep">${esc(sleep)} · ≈ ${duration(day.minutes)} за рулём</span>
+            <span class="day-sleep">${esc(sleep)}${isRest(day) ? "" : ` · ≈ ${duration(day.minutes)} за рулём`}</span>
           </button>
           <div class="day-points" id="day-points-${index}" hidden>
             ${Array.from(new Set(points.concat(last(day))), id => `<button type="button" class="point" data-place="${id}">${esc(places[id].name)}</button>`).join("")}
@@ -300,14 +370,18 @@ function selectDay(index) {
   drawMap();
 }
 
-function selectRoute(id) {
-  route = routes.find(option => option.id === id) || routes[1];
+function selectRoute(id, extended = false) {
+  route = routes.find(option => option.id === id) || routes.find(option => option.id === chosenRouteId);
+  if (extended && route.extraDay) {
+    const home = { ...route.days.at(-1), date: route.extendedReturnDate };
+    route = { ...route, days: [...route.days.slice(0, -1), route.extraDay, home] };
+  }
   activeDay = null;
   setMode(false);
   for (const button of routeList.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", button.dataset.route === route.id);
   }
-  setHash(route.id);
+  setHash(extended && route.extraDay ? `${route.id}-6` : route.id);
   renderDays();
   drawMap();
 }
@@ -325,7 +399,15 @@ function openExplorePoint(id) {
   marker.openPopup();
 }
 
-sunDate.innerHTML = Object.keys(referencePlaces[0].item.sun).map(date =>
+function openRoutePoint(id) {
+  if (!map) return;
+  if (!markers.has(id)) selectDay(null);
+  const marker = markers.get(id);
+  map.setView(marker.getLatLng(), Math.max(map.getZoom(), 10), { animate: false });
+  marker.openPopup();
+}
+
+sunDate.innerHTML = Object.keys(places.sortavala.sun).map(date =>
   `<option value="${date}">${dateLabel(date)} 2027</option>`
 ).join("");
 renderSunOverview();
@@ -334,22 +416,23 @@ sunDate.addEventListener("change", () => {
   currentPopup?.update();
 });
 sunOverview.addEventListener("click", event => {
-  const point = event.target.closest("[data-feature]");
+  const point = event.target.closest("[data-place]");
   if (!point || !map) return;
-  if (explore.hidden) selectExplore();
-  openExplorePoint(point.dataset.feature);
+  if (!explore.hidden || !route.days.some(day => day.path.includes(point.dataset.place))) selectRoute(chosenRouteId);
+  openRoutePoint(point.dataset.place);
 });
 
 renderExplore();
-routeList.innerHTML = routes.map(option => `<button type="button" class="route" data-route="${option.id}">
+const orderedRoutes = [...routes].sort((a, b) => Number(b.id === chosenRouteId) - Number(a.id === chosenRouteId));
+routeList.innerHTML = orderedRoutes.map(option => `<button type="button" class="route${option.id === chosenRouteId ? "" : " discarded"}" data-route="${option.id}">
   <strong>${esc(option.name)}</strong>
-  <span class="route-count">${option.days.length} дн. · ${staysFor(option).size} ${staysFor(option).size === 1 ? "база" : "базы"}</span>
+  <span class="route-count">${option.id === chosenRouteId ? "5–6 дней" : "Вычеркнут"}</span>
   <small>${esc(option.summary)}</small>
 </button>`).join("");
 
 placesMode.addEventListener("click", () => selectExplore());
 routesMode.addEventListener("click", () => {
-  if (itinerary.hidden) selectRoute(route?.id);
+  if (itinerary.hidden) selectRoute(route?.id, route?.extraDay && route.days.length === 6);
 });
 explore.addEventListener("click", event => {
   const area = event.target.closest("[data-area]");
@@ -378,19 +461,22 @@ routeList.addEventListener("click", event => {
   if (button) selectRoute(button.dataset.route);
 });
 itinerary.addEventListener("click", event => {
+  const length = event.target.closest("[data-length]");
+  if (length && length.getAttribute("aria-pressed") !== "true") {
+    const panel = itinerary.closest(".panel");
+    const scrollTop = panel.scrollTop;
+    selectRoute(chosenRouteId, length.dataset.length === "6");
+    panel.scrollTop = scrollTop;
+    itinerary.querySelector(`[data-length="${length.dataset.length}"]`).focus({ preventScroll: true });
+    return;
+  }
   const day = event.target.closest("[data-day]");
   if (day) {
     const index = Number(day.dataset.day);
     selectDay(activeDay === index ? null : index);
   }
   const point = event.target.closest("[data-place]");
-  if (point && map) {
-    const id = point.dataset.place;
-    if (!markers.has(id)) selectDay(null);
-    const marker = markers.get(id);
-    map.setView(marker.getLatLng(), Math.max(map.getZoom(), 10), { animate: false });
-    marker.openPopup();
-  }
+  if (point) openRoutePoint(point.dataset.place);
 });
 mapReset.addEventListener("click", () => {
   if (explore.hidden) selectDay(null);
@@ -402,5 +488,5 @@ mapReset.addEventListener("click", () => {
   }
 });
 const initialRoute = location.hash.slice(1);
-if (routes.some(option => option.id === initialRoute)) selectRoute(initialRoute);
-else selectExplore(initialRoute === "around-ladoga");
+if (initialRoute === "places" || initialRoute === "around-ladoga") selectExplore(initialRoute === "around-ladoga");
+else selectRoute(initialRoute === `${chosenRouteId}-6` ? chosenRouteId : initialRoute, initialRoute === `${chosenRouteId}-6`);

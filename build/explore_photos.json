@@ -147,20 +147,16 @@
     "season": "Зимнее фото"
   },
   "impilahti": {
-    "src": "photos/impilahti_2.jpg",
-    "author": "Keltainen sukellusven",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Impilahti_0004.jpg",
-    "title": "Impilahti 0004.jpg",
-    "season": "Фото без снега"
+    "src": "https://photocdn.photogoroda.com/source2/cn3159/r3892/c3901/85626347.jpg",
+    "page": "https://photogoroda.com/foto-44942-kareliya-zimoj.html",
+    "author": "Eugene Sukhov",
+    "season": "Зимнее фото"
   },
   "sampo": {
-    "src": "photos/sampo_0.jpg",
-    "author": "Avsolov",
-    "license": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%9A%D0%BE%D0%BD%D1%87%D0%B5%D0%B7%D0%B5%D1%80%D0%BE_%D1%81_%D0%B3%D0%BE%D1%80%D1%8B_%D0%A1%D0%B0%D0%BC%D0%BF%D0%BE.jpg",
-    "title": "Вид на Кончезеро с горы Сампо.jpg",
-    "season": "Фото без снега"
+    "src": "https://ticketstour.ru/image/cache/catalog/marshruty/karelia/gora-sampo/dsc01957-1600x900_w100hmax_90.wm.webp",
+    "page": "https://ticketstour.ru/mesta/respublika-kareliya/gora-sampo",
+    "author": "TicketsTour",
+    "season": "Зимнее фото"
   },
   "kivach": {
     "src": "photos/kivach_0.jpg",
@@ -239,16 +235,17 @@
     "season": "Фото без снега"
   },
   "kiryavalahti": {
-    "src": "https://storage.yandexcloud.net/storage.yasno.media/nat-geo/images/2020/12/24/2539bd61d59249c7b4b451cd7696583b.max-2500x1500.jpg",
-    "page": "https://rtraveler.ru/photo/1350297/",
-    "author": "Алексей Фрилунд",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Карельская_вики-экспедиция_декабрь_2020_136.jpg/960px-Карельская_вики-экспедиция_декабрь_2020_136.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Карельская_вики-экспедиция_декабрь_2020_136.jpg",
+    "author": "ElenaLitera",
+    "license": "CC BY-SA 4.0",
     "season": "Зимнее фото"
   },
   "ristiniemi": {
-    "src": "https://po-karelii.ru/uploads/p8ion_bfxt4_0fc32c988d.webp",
-    "page": "https://po-karelii.ru/pitkyaranta/dostoprimechatelnosti/mys-ristiniemi-zhemchuzhina-karelskogo-berega",
-    "author": "По Карелии",
-    "season": "Фото без снега"
+    "src": "https://parkladoga.ru/upload/iblock/58a/l6o46b21x28e7ji7rstvgio9vfv48m1w/B2Hmw9gAjNI.jpg",
+    "page": "https://parkladoga.ru/press/articles/biznes-sovety/mys-ristiniemi-pitkyarantskiy-rayon/",
+    "author": "Нацпарк «Ладожские шхеры»",
+    "season": "Зимнее фото"
   },
   "pizanets": {
     "src": "https://vodlozero.ru/upload/iblock/f7c/goht6bp20i588w1kzquh70cv2z3fl0i9.jpg",
@@ -335,5 +332,62 @@
     "page": "https://www.plantarium.ru/page/landscape/id/82899.html",
     "author": "Алексей Титов",
     "season": "Летнее фото"
+  },
+  "sortavala": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%D0%A1%D0%BE%D1%80%D1%82%D0%B0%D0%B2%D0%B0%D0%BB%D0%B0%2C_%D1%86%D0%B5%D0%BD%D1%82%D1%80_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%281%29_%28cropped%29.jpg/1280px-%D0%A1%D0%BE%D1%80%D1%82%D0%B0%D0%B2%D0%B0%D0%BB%D0%B0%2C_%D1%86%D0%B5%D0%BD%D1%82%D1%80_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%281%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%BE%D1%80%D1%82%D0%B0%D0%B2%D0%B0%D0%BB%D0%B0%2C_%D1%86%D0%B5%D0%BD%D1%82%D1%80_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9_%281%29_%28cropped%29.jpg",
+    "author": "Красный",
+    "license": "CC BY-SA 4.0",
+    "season": "Зимнее фото с воздуха"
+  },
+  "rautalahti": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/%D0%A0%D0%B0%D1%83%D1%82%D0%B0%D0%BB%D0%B0%D1%85%D1%82%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9.jpg/1280px-%D0%A0%D0%B0%D1%83%D1%82%D0%B0%D0%BB%D0%B0%D1%85%D1%82%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B0%D1%83%D1%82%D0%B0%D0%BB%D0%B0%D1%85%D1%82%D0%B8_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83_%D0%B7%D0%B8%D0%BC%D0%BE%D0%B9.jpg",
+    "author": "Красный",
+    "license": "CC BY-SA 4.0",
+    "season": "Зимнее фото с воздуха"
+  },
+  "spb": {
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8._%D0%97%D0%B8%D0%BC%D0%B0.jpg/1280px-%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8._%D0%97%D0%B8%D0%BC%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0_%D0%94%D0%B2%D0%BE%D1%80%D1%86%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D0%B8._%D0%97%D0%B8%D0%BC%D0%B0.jpg",
+    "author": "Oxyshetamargo",
+    "license": "CC BY-SA 4.0",
+    "season": "Зимнее фото"
+  },
+  "kuhavuori": {
+    "src": "https://cs14.pikabu.ru/post_img/big/2024/02/25/5/1708845726230949088.jpg",
+    "page": "https://pikabu.ru/story/sortavala_stoprotsentnyiy_kror_11166038",
+    "author": "Автор отчёта на Пикабу",
+    "season": "Зимнее фото"
+  },
+  "kinerma": {
+    "src": "https://kareliya.ru/resources/doc-61465-ph-gallery-61467-original.jpg",
+    "page": "https://kareliya.ru/useful/karelia_about/kinerma2023.html",
+    "author": "Илья Тимин",
+    "season": "Зимнее фото"
+  },
+  "tolli": {
+    "src": "https://karelia.news/wp-content/uploads/2026/11/IMG_6046.webp",
+    "page": "https://karelia.news/news/10262582/chto-posmotret-ryadom-s-petrozavodskom-za-vykhodnye/",
+    "author": "Григорий Платонов",
+    "season": "Зимнее фото"
+  },
+  "devils-chair": {
+    "src": "https://karelia.news/wp-content/uploads/2026/10/IMG_1836.webp",
+    "page": "https://karelia.news/news/10262582/chto-posmotret-ryadom-s-petrozavodskom-za-vykhodnye/",
+    "author": "Григорий Платонов",
+    "season": "Вид после первого снега"
+  },
+  "petrozavodsk": {
+    "src": "https://wikiway.com/upload/resize_cache/hl-photo/fad/d6a/720_400_1/onejskaya_naberejnaya_32.jpg",
+    "page": "https://wikiway.com/russia/petrozavodsk/onezhskaya-naberezhnaya/photo/",
+    "author": "Wikiway",
+    "season": "Зимнее фото"
+  },
+  "petrozavodsk-station": {
+    "src": "https://img-fotki.yandex.ru/get/6443/45838865.36/0_10b461_3039903f_orig",
+    "page": "https://nord-ursus.livejournal.com/56943.html",
+    "author": "nord_ursus",
+    "season": "Зимнее фото"
   }
 }
